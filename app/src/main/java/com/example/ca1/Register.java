@@ -49,7 +49,7 @@ public class Register extends AppCompatActivity {
                     Toast.makeText(Register.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
                 } else {
                     // Registration successful, you can proceed to the next activity (e.g., Homepage)
-                    Intent intent = new Intent(Register.this, MainActivity.class);
+                    Intent intent = new Intent(Register.this, Quiz.class);
                     startActivity(intent);
                 }
             }

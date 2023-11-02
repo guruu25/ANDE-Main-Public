@@ -43,7 +43,7 @@ public class Login extends AppCompatActivity {
                 // You can add your authentication logic here (e.g., check with a backend server)
                 if (isValidUser(email, password)) {
                     // Authentication successful, start the Homepage activity
-                    Intent intent = new Intent(Login.this, MainActivity.class);
+                    Intent intent = new Intent(Login.this, Quiz.class);
                     startActivity(intent);
                 } else {
                     // Authentication failed, show an error message
