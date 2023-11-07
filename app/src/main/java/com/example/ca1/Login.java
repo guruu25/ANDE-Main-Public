@@ -16,17 +16,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.io.IOException;
 import java.util.regex.Pattern;
 
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
-import okhttp3.Response;
-
 public class Login extends AppCompatActivity {
     private EditText emailEditText;
     private EditText passwordEditText;
     private Button loginButton;
     private TextView newAcc;
     private static final Pattern PASSWORD_PATTERN = Pattern.compile("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d).{8,}$");
-    private static final String BASE_URL = "jdbc:mysql://aws.connect.psdb.cloud:3306/ande?user=root&password=rootU&serverTimezone=UTC";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,45 +72,23 @@ public class Login extends AppCompatActivity {
         return PASSWORD_PATTERN.matcher(password).matches();
     }
 
+    // This is where you would add your server-side authentication logic
     private void authenticateUser(final String email, final String password) {
-        class AuthenticateUserTask extends AsyncTask<Void, Void, Boolean> {
-            @Override
-            protected Boolean doInBackground(Void... voids) {
-                // Send a request to your server API for user authentication
-                try {
-                    OkHttpClient client = new OkHttpClient();
-                    String apiUrl = BASE_URL + "/login.php"; // Replace with your API endpoint
-                    String urlWithParams = apiUrl + "?email=" + email + "&password=" + password;
+        // Replace this with your actual authentication logic, e.g., checking with a server
+        boolean authenticationResult = isValidUser(email, password);
 
-                    Request request = new Request.Builder()
-                            .url(urlWithParams)
-                            .build();
-
-                    Response response = client.newCall(request).execute();
-                    if (response.isSuccessful()) {
-                        String responseBody = response.body().string();
-                        return responseBody.equals("success");
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-                return false;
-            }
-
-            @Override
-            protected void onPostExecute(Boolean success) {
-                if (success) {
-                    // Authentication successful, start the Homepage activity
-                    Intent intent = new Intent(Login.this, Homepage.class);
-                    startActivity(intent);
-                } else {
-                    // Authentication failed, show an error message
-                    Toast.makeText(Login.this, "Login failed, please try again", Toast.LENGTH_SHORT).show();
-                }
-            }
+        if (authenticationResult) {
+            // Authentication successful, start the Homepage activity
+            Intent intent = new Intent(Login.this, Homepage.class);
+            startActivity(intent);
+        } else {
+            // Authentication failed, show an error message
+            Toast.makeText(Login.this, "Login failed, please try again", Toast.LENGTH_SHORT).show();
         }
+    }
 
-        AuthenticateUserTask authenticateUserTask = new AuthenticateUserTask();
-        authenticateUserTask.execute();
+    // Replace this with your actual authentication logic, e.g., checking with a server
+    private boolean isValidUser(String email, String password) {
+        return email.equals("user") && password.equals("123");
     }
 }
