@@ -66,6 +66,7 @@
                 android:layout_width="300dp"
                 android:layout_height="wrap_content"
                 android:text="For you"
+                android:textColor="@color/black"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -104,7 +105,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="4.5" />
+                android:text="4.5"
+                android:textColor="@color/black" />
         </LinearLayout>
 
         <ImageView
@@ -138,6 +140,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Chicken Salad"
+                        android:textColor="@color/black"
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
@@ -195,6 +198,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Category"
+                android:textColor="@color/black"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -316,6 +320,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="Chefs"
+                android:textColor="@color/black"
                 android:textSize="20sp"
                 android:textStyle="bold" />
 
@@ -325,6 +330,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:text="see more"
+
                 android:textColor="#6E7FAA" />
 
         </LinearLayout>
@@ -401,7 +407,9 @@
         <RelativeLayout
             android:id="@+id/navbar"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true">
+            >
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -411,6 +419,7 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
                     android:layout_margin="5dp"
                     android:layout_weight="1"
                     android:gravity="left">
@@ -435,6 +444,7 @@
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
                     android:layout_margin="5dp"
                     android:layout_weight="1"
                     android:gravity="right">
@@ -449,7 +459,7 @@
 
                     <ImageButton
                         android:id="@+id/profile_btn"
-                        android:layout_width="30dp"
+                        android:layout_width="28dp"
                         android:layout_height="30dp"
                         android:layout_margin="20dp"
                         android:background="@drawable/ic_profile_icon"
