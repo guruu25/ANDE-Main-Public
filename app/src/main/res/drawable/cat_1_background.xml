@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <shape xmlns:android="http://schemas.android.com/apk/res/android">
+        <solid android:color="#00000000" /> <!-- Transparent background -->
+        <corners android:radius="22dp" /> <!-- Rounded corners with radius 22dp -->
+        <gradient
+            android:startColor="#FF5673"
+            android:endColor="#FF8C48"
+            android:angle="0" /> <!-- Gradient from #FF5673 to #FF8C48 (horizontal) -->
+    </shape>
+
+</selector>
