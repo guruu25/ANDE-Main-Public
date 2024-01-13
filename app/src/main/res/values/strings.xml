@@ -1,3 +1,11 @@
-<resources>
-    <string name="app_name">CA1</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ingredients">
+        6 large eggs\n1 
+    </string>
+
+    <string name="instructions">
+        1. Whisk together first 6 ingredients. Place bread cubes i.
+    </string>
+
+    <string name="app_name">Grocery List</string>
 </resources>

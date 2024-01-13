@@ -1,0 +1,166 @@
+<!-- res/layout/activity_recipe.xml -->
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Recipe">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Back Arrow -->
+
+        <!-- Favorite Button -->
+        <ImageButton
+            android:id="@+id/backArrow"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="Back Arrow"
+            android:src="@drawable/back_arrow" />
+
+        <ImageButton
+            android:id="@+id/favoriteButton"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_alignBaseline="@id/backArrow"
+            android:layout_marginLeft="350dp"
+            android:layout_marginTop="16dp"
+            android:contentDescription="Favorite Button"
+            android:src="@drawable/ic_wishlist_btn" />
+
+        <!-- Title: French Toast with Berries -->
+        <TextView
+            android:id="@+id/titleFrenchToast"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/backArrow"
+            android:layout_marginLeft="60dp"
+            android:layout_marginTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="French Toast with Berries"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Calories -->
+        <TextView
+            android:id="@+id/caloriesLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/titleFrenchToast"
+            android:layout_marginTop="4dp"
+            android:text="Calories: 447"
+            android:textSize="16sp" />
+
+        <!-- Serving Size -->
+        <TextView
+            android:id="@+id/servingSizeLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/caloriesLabel"
+            android:layout_marginTop="4dp"
+            android:text="Serving Size: 1"
+            android:textSize="16sp" />
+
+        <!-- Star Rating -->
+        <RatingBar
+            android:id="@+id/starRating"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_below="@id/servingSizeLabel"
+            android:layout_marginTop="4dp"
+            android:isIndicator="true"
+            android:numStars="5"
+            android:rating="4.5"
+            android:stepSize="0.1" />
+
+        <!-- Time Taken -->
+        <TextView
+            android:id="@+id/timeTakenLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/starRating"
+            android:layout_marginTop="4dp"
+            android:text="Time Taken: 30 minutes"
+            android:textSize="16sp" />
+
+
+        <ImageView
+            android:id="@+id/titleImage"
+            android:layout_width="150dp"
+            android:layout_height="100dp"
+            android:layout_below="@id/titleFrenchToast"
+            android:layout_alignParentRight="true"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/circular_background"
+            android:scaleType="centerCrop"
+            android:src="@drawable/img" />
+
+        <!-- Scrollable Recipe Content -->
+        <ScrollView
+            android:id="@+id/scrollViewRecipe"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_above="@id/btnStartCooking"
+            android:layout_below="@id/titleImage"
+            android:paddingTop="60dp">
+
+            <!-- Recipe Content -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Ingredients Title -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:text="Ingredients"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <!-- Ingredients List -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="16dp"
+                    android:text="@string/ingredients" />
+
+                <!-- Instructions Title -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:text="Instructions"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <!-- Recipe Steps -->
+                <TextView
+                    android:id="@+id/textRecipeContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:text="@string/instructions" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Start Cooking Button at the bottom -->
+        <Button
+            android:id="@+id/btnStartCooking"
+            android:layout_width="150dp"
+            android:layout_height="36dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginLeft="255dp"
+            android:padding="8dp"
+            android:text="Start Cooking" />
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -10,6 +10,27 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
         <activity
+            android:name=".AddIngredients"
+            android:exported="false" />
+        <activity
+            android:name=".editProfile"
+            android:exported="false" />
+        <activity
+            android:name=".profile"
+            android:exported="false" />
+        <activity
+            android:name=".AddMyShoppingList"
+            android:exported="false" />
+        <activity
+            android:name=".AddMyRecipe"
+            android:exported="false" />
+        <activity
+            android:name=".Carousel"
+            android:exported="false" />
+        <activity
+            android:name=".Recipe"
+            android:exported="false" />
+        <activity
             android:name=".Homepage"
             android:exported="false" />
         <activity
@@ -20,7 +41,7 @@
                 android:value="" />
         </activity>
         <activity
-            android:name=".PrequelQuiz"
+            android:name=".Pre_Quiz"
             android:exported="false">
             <meta-data
                 android:name="android.app.lib_name"
