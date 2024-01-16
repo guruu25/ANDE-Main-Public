@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?><!-- res/layout/instagram_profile.xml -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".profile">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Profile Picture -->
+        <ImageView
+            android:id="@+id/profilePicture"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="16dp"
+            android:src="@drawable/default_profile_picture" />
+
+        <!-- Username -->
+        <TextView
+            android:id="@+id/username"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/profilePicture"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="8dp"
+            android:text="YourUsername"
+            android:textSize="18sp" />
+
+
+        <!-- Edit Profile Button -->
+        <Button
+            android:id="@+id/editProfileButton"
+            android:layout_width="150dp"
+            android:layout_height="36dp"
+            android:layout_below="@id/username"
+            android:layout_marginLeft="55dp"
+            android:layout_marginTop="8dp"
+            android:text="Edit Profile" />
+
+        <!-- Share Profile Button -->
+        <Button
+            android:id="@+id/shareProfileButton"
+            android:layout_width="150dp"
+            android:layout_height="36dp"
+            android:layout_below="@id/username"
+            android:layout_toEndOf="@id/editProfileButton"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:text="Share " />
+
+        <TextView
+            android:id="@+id/tvPosts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginLeft="63dp"
+            android:layout_marginTop="225dp"
+            android:text="250"
+            android:textColor="@color/black"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/textPosts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvPosts"
+            android:layout_alignStart="@id/tvPosts"
+            android:layout_marginLeft="0dp"
+            android:layout_marginTop="-1dp"
+            android:text="Posts"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/tvFollowers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="185dp"
+            android:layout_marginTop="225dp"
+            android:text="300"
+            android:textColor="@color/black"
+            android:textSize="18dp" />
+
+        <TextView
+            android:id="@+id/textFollowers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvFollowers"
+            android:layout_marginLeft="175dp"
+            android:layout_marginTop="-1dp"
+            android:text="Followers"
+            android:textSize="12dp" />
+
+        <TextView
+            android:id="@+id/tvFollowing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="225dp"
+            android:layout_marginRight="75dp"
+            android:text="400"
+            android:textColor="@color/black"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/textFollowing"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvFollowing"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="-1dp"
+            android:layout_marginRight="60dp"
+            android:text="Following"
+            android:textSize="12sp" />
+
+        <!-- Followers and Following Counts -->
+        <LinearLayout
+            android:id="@+id/followersFollowingLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/editProfileButton"
+            android:layout_marginTop="75dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+
+            <include layout="@layout/grid_main" />
+        </LinearLayout>
+
+        <!-- User's Posts (GridView or RecyclerView) -->
+        <!-- Include a GridView or RecyclerView to display user's posts -->
+        <!-- You may need to customize it based on your requirements -->
+
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

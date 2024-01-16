@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".AddInstructions">
+
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@mipmap/quiz_background"
+        android:scaleType="centerCrop"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#88000000"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:layout_editor_absoluteX="1dp"
+        tools:layout_editor_absoluteY="158dp">
+
+        <ImageButton
+            android:id="@+id/backButtonInstructions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:text="Back"
+            android:src="@drawable/back_arrow"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <TextView
+            android:id="@+id/header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Instructions"
+            android:textSize="24sp"
+            android:layout_marginLeft="135dp"
+            android:layout_marginTop="65dp"
+            android:layout_marginBottom="10dp"
+            android:textColor="@color/white"/>
+
+        <EditText
+            android:id="@+id/userInstructionsEditText"
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:hint="Enter your instructions here..."
+            android:gravity="top"
+            android:inputType="textMultiLine"
+            android:minLines="5"
+            android:textColor="@color/white"
+           android:textColorHint="@color/white"
+            android:layout_below="@id/header"
+            android:background="@android:color/transparent"/>
+
+        <LinearLayout
+            android:id="@+id/plusLinearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_below="@id/userInstructionsEditText"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/plusButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+"
+                android:background="@drawable/btn_rounded_corner"
+                android:layout_marginRight="8dp"/>
+
+
+            <TextView
+                android:id="@+id/plusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Add a new instruction"
+                android:textColor="@color/white"/>
+        </LinearLayout>
+
+
+        <Button
+            android:id="@+id/postButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:layout_marginLeft="325dp"
+            android:text="Post"
+            android:layout_below="@id/plusLinearLayout"/>
+    </RelativeLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
