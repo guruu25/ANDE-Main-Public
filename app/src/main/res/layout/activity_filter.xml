@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Filter">
+
+    <!-- First Layout -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/filterHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:orientation="horizontal">
+
+            <!-- Back Button -->
+            <ImageButton
+                android:id="@+id/backBtn"
+                android:layout_width="34dp"
+                android:layout_height="44dp"
+                android:layout_margin="5dp"
+                android:background="@android:color/transparent"
+                android:src="@drawable/ic_back_btn" />
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/feedTitle"
+                android:layout_width="100dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Filter"
+                android:textColor="@color/black"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/catHeaderFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:orientation="horizontal">
+
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/catTitle"
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Select Category"
+                android:textColor="@color/black"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/gridCategories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:padding="10dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/catHeaderFilter">
+
+            <!-- Button Italian -->
+            <Button
+                android:id="@+id/button_italian"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="Italian"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toStartOf="@+id/button_chinese"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Button Chinese -->
+            <Button
+                android:id="@+id/button_chinese"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="Chinese"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toStartOf="@+id/button_malay"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/button_italian"
+                app:layout_constraintTop_toTopOf="@id/button_italian" />
+
+            <!-- Button Malay -->
+            <Button
+                android:id="@+id/button_malay"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="Malay"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/button_chinese"
+                app:layout_constraintTop_toTopOf="@id/button_italian" />
+
+            <!-- Additional buttons for the second row -->
+            <!-- Button Thai -->
+            <Button
+                android:id="@+id/button_thai"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="Thai"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toStartOf="@+id/button_arabian"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/button_italian" />
+
+            <!-- Button Arabian -->
+            <Button
+                android:id="@+id/button_arabian"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="Arabian"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toStartOf="@+id/button_indian"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/button_thai"
+                app:layout_constraintTop_toBottomOf="@id/button_chinese" />
+
+            <!-- Button Indian -->
+            <Button
+                android:id="@+id/button_indian"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="Indian"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_weight="1"
+                app:layout_constraintStart_toEndOf="@id/button_arabian"
+                app:layout_constraintTop_toBottomOf="@id/button_malay" />
+
+            <Button
+                android:id="@+id/button_thai_below"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="New Thai"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toEndOf="@id/button_thai"
+                app:layout_constraintStart_toStartOf="@id/button_thai"
+                app:layout_constraintTop_toBottomOf="@id/button_thai" />
+
+            <!-- New Button below Button Arabian -->
+            <Button
+                android:id="@+id/button_arabian_below"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="New Arabian"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toEndOf="@id/button_arabian"
+                app:layout_constraintStart_toStartOf="@id/button_arabian"
+                app:layout_constraintTop_toBottomOf="@id/button_arabian" />
+
+            <!-- New Button below Button Indian -->
+            <Button
+                android:id="@+id/button_indian_below"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_margin="4dp"
+                android:background="@drawable/button_white_border"
+                android:padding="8dp"
+                android:text="New Indian"
+                android:textColor="@color/black"
+                app:layout_constraintEnd_toEndOf="@id/button_indian"
+                app:layout_constraintStart_toStartOf="@id/button_indian"
+                app:layout_constraintTop_toBottomOf="@id/button_indian" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:id="@+id/chefHeaderFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:orientation="horizontal">
+
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/chefTitle"
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Select Chef"
+                android:textColor="@color/black"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:id="@+id/allChefList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/catHeaderFilter">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+
+                <Button
+                    android:id="@+id/button_ramsey"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/button_white_border"
+                    android:padding="8dp"
+                    android:text="Ramsey"
+                    android:textColor="@color/black" />
+
+
+                <Button
+                    android:id="@+id/button_guru"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/button_white_border"
+                    android:padding="8dp"
+                    android:text="Guru"
+                    android:textColor="@color/black" />
+
+
+                <Button
+                    android:id="@+id/button_darren"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/button_white_border"
+                    android:padding="8dp"
+                    android:text="Darren"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/button_lol"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/button_white_border"
+                    android:padding="8dp"
+                    android:text="lol"
+                    android:textColor="@color/black" />
+
+                <Button
+                    android:id="@+id/button_bruh"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/button_white_border"
+                    android:padding="8dp"
+                    android:text="Bruh"
+                    android:textColor="@color/black" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:id="@+id/ratingHeaderFilter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:orientation="horizontal">
+
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/ratingTitle"
+                android:layout_width="300dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Ratings"
+                android:textColor="@color/black"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ratingLayout"
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <RatingBar
+                android:id="@+id/ratingBar"
+                style="@style/CustomRatingBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:isIndicator="true"
+                android:numStars="5"
+                android:rating="4"
+                android:scaleX="2.5"
+                android:scaleY="2.5"
+                android:stepSize="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/resetAndApply"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <ImageButton
+                    android:id="@+id/imageButtonReset"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#707070"
+                    />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="Reset"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <ImageButton
+                    android:id="@+id/imageButtonApply"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#707070" />
+
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="Apply"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold" />
+            </FrameLayout>
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
