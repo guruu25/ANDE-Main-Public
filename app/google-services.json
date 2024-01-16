@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "226003815601",
+    "firebase_url": "https://ande-f7f9d-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "ande-f7f9d",
+    "storage_bucket": "ande-f7f9d.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226003815601:android:3b8e69cde363053f35a690",
+        "android_client_info": {
+          "package_name": "com.example.ca1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-VabMKsoEFoi4tdTHu21rVKqayAG76no"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
