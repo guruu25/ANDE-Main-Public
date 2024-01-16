@@ -35,7 +35,7 @@ public class Categories extends AppCompatActivity implements View.OnClickListene
         int id=v.getId();
 
         if(id==R.id.backBtn){
-            Intent i = new Intent(this, SplashScreen.class);
+            Intent i = new Intent(this, Homepage.class);
             startActivity(i);
         }
     }
