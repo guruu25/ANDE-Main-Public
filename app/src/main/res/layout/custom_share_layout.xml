@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/customLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#D9000000"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/backBtn"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@android:color/transparent"
+            app:srcCompat="@drawable/ic_back_btn" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="Share"
+            android:textAppearance="@style/TextAppearance.AppCompat.Large"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/foodImg"
+        android:layout_width="match_parent"
+        android:layout_height="174dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="5dp"
+        app:srcCompat="@drawable/img_1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="45dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/food_name"
+            android:layout_width="144dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_weight="1"
+            android:text="Chicken Salad"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/description"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="10dp"
+            android:layout_marginTop="0dp"
+            android:text="Grilled Chicken and fresh salad"
+            android:textColor="#8A98BA" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/socialMediaLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="bottom"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/facebookShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Share on Facebook"
+                android:padding="8dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/envelope" />
+
+            <ImageButton
+                android:id="@+id/ytShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Share on Youtube"
+                android:scaleType="centerCrop"
+                android:padding="8dp"
+                android:src="@drawable/youtube" />
+
+            <ImageButton
+                android:id="@+id/instaShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Share on Insta"
+                android:scaleType="centerCrop"
+                android:padding="8dp"
+                android:src="@drawable/instagram" />
+
+            <ImageButton
+                android:id="@+id/emialShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Share on Email"
+                android:scaleType="centerCrop"
+                android:padding="8dp"
+                android:src="@drawable/envelope" />
+
+            <ImageButton
+                android:id="@+id/snapchatShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Share on Snapchat"
+                android:scaleType="centerCrop"
+                android:padding="8dp"
+                android:src="@drawable/snapchat" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/telegramShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerCrop"
+                android:contentDescription="Share on Telegram"
+                android:padding="8dp"
+                android:src="@drawable/telegram" />
+
+            <ImageButton
+                android:id="@+id/whatsAppShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Share on whatsapp"
+                android:scaleType="centerCrop"
+                android:padding="8dp"
+                android:src="@drawable/whatsapp" />
+
+            <ImageButton
+                android:id="@+id/lkdnShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerCrop"
+                android:contentDescription="Share on Twitter"
+                android:padding="8dp"
+                android:src="@drawable/linkedin" />
+
+            <ImageButton
+                android:id="@+id/skypeShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerCrop"
+                android:contentDescription="Share on Twitter"
+                android:padding="8dp"
+                android:src="@drawable/skype" />
+
+            <ImageButton
+                android:id="@+id/twitterShareBtn"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_margin="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:scaleType="centerCrop"
+                android:contentDescription="Share on Twitter"
+                android:padding="8dp"
+                android:src="@drawable/twitter" />
+
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
