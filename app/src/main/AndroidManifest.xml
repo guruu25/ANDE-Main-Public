@@ -10,6 +10,40 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
         <activity
+            android:name=".Followers.Followers"
+            android:exported="false" />
+        <activity
+            android:name=".Following.Following"
+            android:exported="false" />
+        <activity
+            android:name=".RecipeTimer"
+            android:exported="false" />
+        <activity
+            android:name=".AccountDeleted"
+            android:exported="false"
+            android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth" />
+        <activity
+            android:name=".ConfirmDeleteAccount"
+            android:exported="false"
+            android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth" />
+        <activity
+            android:name=".ConfirmLogout"
+            android:exported="false"
+            android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth" />
+        <activity
+            android:name=".PasswordUpdated"
+            android:exported="false"
+            android:theme="@android:style/Theme.Holo.Light.Dialog.NoActionBar.MinWidth" />
+        <activity
+            android:name=".ChangePassword"
+            android:exported="false" />
+        <activity
+            android:name=".Settings"
+            android:exported="false" />
+        <activity
+            android:name=".MyProfile"
+            android:exported="false" />
+        <activity
             android:name=".RecipeCover"
             android:exported="false" />
         <activity
@@ -28,7 +62,7 @@
             android:name=".Categories"
             android:exported="false" />
         <activity
-            android:name=".AddIngredients"
+            android:name=".AddFood.AddIngredients"
             android:exported="false" />
         <activity
             android:name=".editProfile"
@@ -37,13 +71,7 @@
             android:name=".profile"
             android:exported="false" />
         <activity
-            android:name=".AddMyShoppingList"
-            android:exported="false" />
-        <activity
             android:name=".AddMyRecipe"
-            android:exported="false" />
-        <activity
-            android:name=".Carousel"
             android:exported="false" />
         <activity
             android:name=".Recipe"
@@ -89,7 +117,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".MainActivity" />
     </application>
 
 </manifest>
