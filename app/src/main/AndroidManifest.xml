@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.example.ca1">
-
+    <queries>
+        <package android:name="org.telegram.messenger" />
+        <!-- Add other packages you are checking for -->
+    </queries>
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -70,9 +73,7 @@
         <activity
             android:name=".profile"
             android:exported="false" />
-        <activity
-            android:name=".AddMyRecipe"
-            android:exported="false" />
+
         <activity
             android:name=".Recipe"
             android:exported="false" />
@@ -117,6 +118,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
 
+    <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="com.example.ca1.provider"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/file_paths" />
+    </provider>
+    </application>
 </manifest>

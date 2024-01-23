@@ -5,16 +5,18 @@ public class Feeds {
     private String foodName;
     private String category;
     private double avgRating;
-    private int foodImageResId;
+    private String imageUrl;
     private String description;
+    private String documentId;
 
     // Constructor
-    public Feeds(String foodName, String category, double avgRating, int foodImageResId, String description) {
+    public Feeds(String foodName, String category, double avgRating, String imageUrl, String description,String documentId) {
         this.foodName = foodName;
         this.category = category;
         this.avgRating = avgRating;
-        this.foodImageResId = foodImageResId;
+        this.imageUrl = imageUrl;
         this.description = description;
+        this.documentId=documentId;
     }
 
     // Getters
@@ -30,14 +32,13 @@ public class Feeds {
         return avgRating;
     }
 
-    public int getFoodImageResId() {
-        return foodImageResId;
+    public String getImageUrl() {
+        return imageUrl;
     }
 
     public String getDescription() {
         return description;
     }
 
-// Setters (if needed)
-//
+    public String getDocumentId() { return documentId; }
 }
