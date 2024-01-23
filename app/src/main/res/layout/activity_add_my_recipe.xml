@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#EFEFEF"
-    tools:context=".cart">
+    tools:context=".AddMyRecipe">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -33,7 +33,7 @@
             android:elevation="4dp"
             android:padding="8dp"
             android:scaleType="centerCrop"
-            android:src="@drawable/placeholder"
+            android:src="@drawable/placeholder_image"
             app:layout_constraintTop_toBottomOf="@id/backArrow" />
 
 

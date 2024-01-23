@@ -3,7 +3,6 @@ package com.example.ca1.Cart;
 public class Contact {
     int _id;
     String _name;
-    String _email_address;
 
     // Constructor
     public Contact() {
@@ -14,15 +13,12 @@ public class Contact {
     public Contact(int id, String name) {
         this._id = id;
         this._name = name;
-
     }
 
     // Constructor
     public Contact(String name) {
         this._name = name;
-
     }
-
 
     public int getID() {
         return this._id;

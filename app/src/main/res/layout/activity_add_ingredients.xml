@@ -25,13 +25,13 @@
         app:layout_constraintBottom_toBottomOf="parent" />
 
     <EditText
-        android:id="@+id/enterFoodName"
+        android:id="@+id/editTextIngredient"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="228dp"
         android:layout_marginEnd="16dp"
-        android:hint="Enter food"
+        android:hint="Enter ingredient"
         android:inputType="text"
         android:textColor="#FFFFFF"
         android:backgroundTint="@color/white"
@@ -40,6 +40,19 @@
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/addIngredientButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginEnd="16dp"
+        android:text="Add Ingredient"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editTextIngredient" />
 
     <Button
         android:id="@+id/submitButton"
@@ -52,7 +65,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/enterFoodName" />
+        app:layout_constraintTop_toBottomOf="@+id/addIngredientButton" />
 
     <ImageButton
         android:id="@+id/backButtonFood"

@@ -1,6 +1,7 @@
 package com.example.ca1;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
@@ -8,14 +9,27 @@ import android.widget.RatingBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.List;
+
 public class Recipe extends AppCompatActivity {
+
+    private FirebaseFirestore firestore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_recipe);
+
+        // Initialize Firebase Firestore
+        firestore = FirebaseFirestore.getInstance();
 
         // Initialize views
         ImageButton backArrow = findViewById(R.id.backArrow);
@@ -33,35 +47,69 @@ public class Recipe extends AppCompatActivity {
         backArrow.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Handle back arrow click (you can add your logic here)
-                finish(); // Close the activity or navigate back
+                finish();
             }
         });
 
         favoriteButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Handle favorite button click (you can add your logic here)
-                // Change the button color or perform other actions
+                // Handle favorite button click
+                // Add your logic to update the favorite status in Firestore
             }
         });
 
         btnStartCooking.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Handle Start Cooking button click (you can add your logic here)
-                // For example, navigate to the cooking activity
+                // Handle Start Cooking button click
+                // Add your logic to navigate to the cooking activity
             }
         });
 
-        // Set sample data (you can replace this with your actual data)
-        titleFrenchToast.setText("French Toast with Berries");
-        caloriesLabel.setText("Calories: 447");
-        servingSizeLabel.setText("Serving Size: 1");
-        starRating.setRating(4.5f);
-        timeTakenLabel.setText("Time Taken: 30 minutes");
+        // Retrieve data from Firestore
+        firestore.collection("recipes").document("LxWznIBuvFjoWyCl2dnj")
+                .get()
+                .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                        if (task.isSuccessful()) {
+                            DocumentSnapshot document = task.getResult();
+                            if (document.exists()) {
+                                // Extract data from the document and set it to your views
+                                titleFrenchToast.setText(document.getString("title"));
+                                caloriesLabel.setText("Calories: " + document.getString("calories"));
+                                servingSizeLabel.setText("Serving Size: " + document.getString("servingPax"));
+                                starRating.setRating(Float.parseFloat(document.getDouble("Rating").toString()));
+                                timeTakenLabel.setText("Time Taken: " + document.getString("prepTime"));
+                                textRecipeContent.setText(formatInstructions(document.get("instructions")));
 
-        // Set sample recipe content (you can replace this with your actual recipe)
-        textRecipeContent.setText(getString(R.string.instructions));
+                                // Log success
+                                Log.d("RecipeActivity", "DocumentSnapshot data retrieved successfully");
+                            } else {
+                                // Document does not exist
+                                Log.d("RecipeActivity", "No such document");
+                            }
+                        } else {
+                            // Task failed with an exception
+                            Log.e("RecipeActivity", "Error getting document", task.getException());
+                        }
+                    }
+                });
     }
+    private String formatInstructions(Object instructions) {
+        if (instructions instanceof List) {
+            StringBuilder formattedInstructions = new StringBuilder();
+            List<String> instructionList = (List<String>) instructions;
+
+            for (int i = 0; i < instructionList.size(); i++) {
+                formattedInstructions.append((i + 1) + ". " + instructionList.get(i) + "\n");
+            }
+
+            return formattedInstructions.toString();
+        }
+
+        return "";
+    }
+
 }

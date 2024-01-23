@@ -1,7 +1,7 @@
 package com.example.ca1.Cart;
 
 public class CartRecyclerItem {
-    private int foodId; // Unique identifier for contact
+    private int foodId; // Unique identifier for food
     private String foodName;
 
     public CartRecyclerItem(int foodId, String foodName) {
@@ -9,11 +9,11 @@ public class CartRecyclerItem {
         this.foodName = foodName;
     }
 
-    public int getContactId() {
+    public int getFoodId() {
         return foodId;
     }
 
-    public String getContactName() {
+    public String getFoodName() {
         return foodName;
     }
 }

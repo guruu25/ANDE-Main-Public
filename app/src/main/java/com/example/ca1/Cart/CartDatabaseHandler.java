@@ -7,9 +7,6 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.util.Log;
 
-import com.example.ca1.AddFood.Contact;
-
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +34,7 @@ public class CartDatabaseHandler extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    void addFoodToBuy(com.example.ca1.AddFood.Contact contact) {
+    void addFoodToBuy(Contact contact) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(KEY_NAME, contact.getName());
@@ -53,9 +50,8 @@ public class CartDatabaseHandler extends SQLiteOpenHelper {
         db.close();
     }
 
-
-    public List<com.example.ca1.AddFood.Contact> getAllFood() {
-        List<com.example.ca1.AddFood.Contact> contactList = new ArrayList<>();
+    public List<Contact> getAllFood() {
+        List<Contact> contactList = new ArrayList<>();
 
         String selectQuery = "SELECT * FROM " + TABLE_CONTACTS;
 
@@ -64,7 +60,7 @@ public class CartDatabaseHandler extends SQLiteOpenHelper {
 
         if (cursor.moveToFirst()) {
             do {
-                com.example.ca1.AddFood.Contact contact = new Contact();
+                Contact contact = new Contact();
                 contact.setID(Integer.parseInt(cursor.getString(0)));
                 contact.setName(cursor.getString(1));
                 contactList.add(contact);

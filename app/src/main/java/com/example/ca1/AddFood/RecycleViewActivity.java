@@ -1,6 +1,8 @@
 package com.example.ca1.AddFood;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -16,6 +18,7 @@ import com.example.ca1.R;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class RecycleViewActivity extends AppCompatActivity {
     private RecyclerView mRecyclerView;
@@ -73,6 +76,12 @@ public class RecycleViewActivity extends AppCompatActivity {
         btnConfirm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                // Save the list to local storage
+                saveListToLocal();
+
+                // Show a message with the data stored in SharedPreferences
+                showMessageFromLocalStorage();
+
                 // Navigate to add_instructions.xml
                 Intent intent = new Intent(RecycleViewActivity.this, AddInstructions.class);
                 startActivity(intent);
@@ -98,5 +107,33 @@ public class RecycleViewActivity extends AppCompatActivity {
         for (Contact contact : contacts) {
             mContacts.add(new RecyclerItem(contact.getID(), contact.getName()));
         }
+    }
+
+    private void saveListToLocal() {
+        // Save the list to SharedPreferences
+        SharedPreferences preferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = preferences.edit();
+
+        // Iterate through the list and save each item
+        for (RecyclerItem item : mContacts) {
+            editor.putString("item_" + item.getContactId(), item.getContactName());
+        }
+
+        // Apply the changes
+        editor.apply();
+    }
+
+    private void showMessageFromLocalStorage() {
+        // Display a Toast message with the data stored in SharedPreferences
+        SharedPreferences preferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
+        Map<String, ?> allEntries = preferences.getAll();
+
+        StringBuilder message = new StringBuilder("Data stored in SharedPreferences:\n");
+
+        for (Map.Entry<String, ?> entry : allEntries.entrySet()) {
+            message.append(entry.getKey()).append(": ").append(entry.getValue()).append("\n");
+        }
+
+        Toast.makeText(this, message.toString(), Toast.LENGTH_LONG).show();
     }
 }

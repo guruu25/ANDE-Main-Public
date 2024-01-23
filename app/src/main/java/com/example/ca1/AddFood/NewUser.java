@@ -18,7 +18,7 @@ public class NewUser extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(layout.activity_add_ingredients);
 
-        EditText enterName = findViewById(id.enterFoodName);
+        EditText enterName = findViewById(id.editTextIngredient);
         Button submitButton = findViewById(id.submitButton);
         ImageButton backButton = findViewById(id.backButtonFood);
 

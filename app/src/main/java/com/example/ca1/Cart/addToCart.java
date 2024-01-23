@@ -5,34 +5,53 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.ca1.AddFood.Contact;
-import com.example.ca1.Cart.CartDatabaseHandler;
-import com.example.ca1.Cart.CartRecycleViewActivity;
 import com.example.ca1.R;
 
 import java.util.List;
 
 public class addToCart extends AppCompatActivity {
 
+    private EditText editTextCartItem;
+    private CartDatabaseHandler db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_to_cart);
 
+        editTextCartItem = findViewById(R.id.editTextCartItem);
+        Button addCartItemButton = findViewById(R.id.addCartItemButton);
+        Button viewCartButton = findViewById(R.id.viewCartButton);
 
+        db = new CartDatabaseHandler(this);
 
-        // Set up button click listeners
-        Button listContactsButton = findViewById(R.id.submitButton);
-        listContactsButton.setOnClickListener(new View.OnClickListener() {
+        addCartItemButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Start RecycleViewActivity
+                // Add the item to the cart
+                String cartItemName = editTextCartItem.getText().toString().trim();
+                if (!cartItemName.isEmpty()) {
+                    db.addFoodToBuy(new Contact(cartItemName));
+                    editTextCartItem.getText().clear();
+                    Toast.makeText(addToCart.this, "Item added to cart", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(addToCart.this, "Please enter an item", Toast.LENGTH_SHORT).show();
+                }
+                refreshContactList(); // Refresh the displayed list
+            }
+        });
+
+        viewCartButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Start CartRecycleViewActivity to view the cart
                 Intent intent = new Intent(addToCart.this, CartRecycleViewActivity.class);
                 startActivity(intent);
-                finish();
             }
         });
     }
@@ -40,18 +59,17 @@ public class addToCart extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Refresh the contact list when the activity is resumed
+        // Refresh the cart item list when the activity is resumed
         refreshContactList();
     }
 
     private void refreshContactList() {
-        CartDatabaseHandler db = new CartDatabaseHandler(this);
-        List<com.example.ca1.AddFood.Contact> contacts = db.getAllFood();
+        List<Contact> cartItems = db.getAllFood();
 
-        for (Contact cn : contacts) {
+        for (Contact cn : cartItems) {
             String log = "Id: " + cn.getID() + " ,Name: " + cn.getName();
-            // Writing Contacts to log
-            Log.d("Contact: ", log);
+            // Writing Cart Items to log
+            Log.d("CartItem: ", log);
         }
     }
 }

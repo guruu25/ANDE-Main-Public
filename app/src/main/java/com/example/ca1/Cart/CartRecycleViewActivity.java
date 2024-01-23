@@ -11,38 +11,38 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.ca1.AddFood.AddIngredients;
-import com.example.ca1.AddFood.Contact;
-import com.example.ca1.AddFood.DatabaseHandler;
-import com.example.ca1.AddFood.RecyclerItem;
-import com.example.ca1.AddFood.RecyclerItemArrayAdapter;
-import com.example.ca1.AddInstructions;
+import com.example.ca1.Cart.CartDatabaseHandler;
+import com.example.ca1.Cart.CartRecyclerItem;
+import com.example.ca1.Cart.CartRecyclerItemArrayAdapter;
 import com.example.ca1.R;
+import com.example.ca1.Homepage;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class CartRecycleViewActivity extends AppCompatActivity {
     private RecyclerView mRecyclerView;
-    private ArrayList<com.example.ca1.AddFood.RecyclerItem> mContacts = new ArrayList<>();
-    private com.example.ca1.AddFood.DatabaseHandler db;
+    private ArrayList<CartRecyclerItem> mItems = new ArrayList<>();
+    private CartDatabaseHandler db;
     private Button btnConfirm;
     private ImageButton backButtonFood;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_recycle_view);
+        setContentView(R.layout.activity_cart_recycle_view);
 
-        db = new DatabaseHandler(this);
+        db = new CartDatabaseHandler(this);
 
-        // Fetch contacts data from the database and add to mContacts
-        bindContactsData();
+        // Fetch food data from the database and add to mItems
+        // Update the method call
+        bindCartFoodData();
+
 
         // Add dummy data
-        mContacts.add(new com.example.ca1.AddFood.RecyclerItem(1, "BlueBerry"));
-        mContacts.add(new com.example.ca1.AddFood.RecyclerItem(2, "Flour"));
-        mContacts.add(new com.example.ca1.AddFood.RecyclerItem(2, "Eggs"));
+        mItems.add(new CartRecyclerItem(1, "BlueBerry"));
+        mItems.add(new CartRecyclerItem(2, "Flour"));
+        mItems.add(new CartRecyclerItem(3, "Eggs"));
 
         setUIRef();
     }
@@ -58,12 +58,12 @@ public class CartRecycleViewActivity extends AppCompatActivity {
         mRecyclerView.setLayoutManager(linearLayoutManager);
 
         // Create adapter
-        com.example.ca1.AddFood.RecyclerItemArrayAdapter myRecyclerViewAdapter = new com.example.ca1.AddFood.RecyclerItemArrayAdapter(mContacts, new RecyclerItemArrayAdapter.MyRecyclerViewItemClickListener() {
+        CartRecyclerItemArrayAdapter myRecyclerViewAdapter = new CartRecyclerItemArrayAdapter(mItems, new CartRecyclerItemArrayAdapter.MyRecyclerViewItemClickListener() {
 
             // Handling clicks
             @Override
-            public void onItemClicked(com.example.ca1.AddFood.RecyclerItem contact) {
-                Toast.makeText(CartRecycleViewActivity.this, contact.getContactName(), Toast.LENGTH_SHORT).show();
+            public void onItemClicked(CartRecyclerItem item) {
+                Toast.makeText(CartRecycleViewActivity.this, item.getFoodName(), Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -79,7 +79,7 @@ public class CartRecycleViewActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 // Navigate to add_instructions.xml
-                Intent intent = new Intent(CartRecycleViewActivity.this, AddInstructions.class);
+                Intent intent = new Intent(CartRecycleViewActivity.this, Homepage.class);
                 startActivity(intent);
             }
         });
@@ -89,19 +89,22 @@ public class CartRecycleViewActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 // Navigate back to add_ingredients.xml
-                Intent intent = new Intent(CartRecycleViewActivity.this, AddIngredients.class);
+                Intent intent = new Intent(CartRecycleViewActivity.this, addToCart.class);
                 startActivity(intent);
             }
         });
     }
 
-    private void bindContactsData() {
-        // Fetch contacts from the database
-        List<com.example.ca1.AddFood.Contact> contacts = db.getAllFood();
+    private void  bindCartFoodData() {
+        // Fetch food items from the database
+        List<Contact> contacts = db.getAllFood();
 
-        // Convert contacts to RecyclerItems and add to the list
-        for (Contact contact : contacts) {
-            mContacts.add(new RecyclerItem(contact.getID(), contact.getName()));
-        }
+        // Clear the existing list before adding new items
+        mItems.clear();
+
+        // Convert food items to RecyclerItems and add to the list
+//        mItems.addAll(contacts);
     }
+
+
 }

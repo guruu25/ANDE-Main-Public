@@ -1,10 +1,9 @@
 package com.example.ca1;
 
+import android.app.ProgressDialog;
 import android.content.Intent;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.util.Patterns;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,82 +12,89 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.io.IOException;
-import java.util.regex.Pattern;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class Login extends AppCompatActivity {
-    private EditText emailEditText;
-    private EditText passwordEditText;
+    private EditText emailEditText, passwordEditText;
     private Button loginButton;
-    private TextView newAcc;
-    private static final Pattern PASSWORD_PATTERN = Pattern.compile("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d).{8,}$");
+    private TextView resetPW, newAcc;
+    private ProgressDialog loadingBar;
+    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
+        mAuth = FirebaseAuth.getInstance();
+
         emailEditText = findViewById(R.id.emailEditText);
         passwordEditText = findViewById(R.id.passwordEditText);
         loginButton = findViewById(R.id.loginButton);
+        resetPW = findViewById(R.id.resetPW);
         newAcc = findViewById(R.id.newAcc);
+        loadingBar = new ProgressDialog(this);
 
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String email = emailEditText.getText().toString().trim();
-                String password = passwordEditText.getText().toString();
+                AllowUserToLogin();
+            }
+        });
 
-                if (TextUtils.isEmpty(email) || !isValidEmail(email)) {
-                    Toast.makeText(Login.this, "Please enter a valid email address", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                if (TextUtils.isEmpty(password) || !isValidPassword(password)) {
-                    Toast.makeText(Login.this, "Password must be at least 8 characters long and contain an uppercase letter, a lowercase letter, and a digit.", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                // Send a request to your server-side API for authentication
-                authenticateUser(email, password);
+        resetPW.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Implement password reset logic if needed
             }
         });
 
         newAcc.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Start the Register activity when clicked
-                Intent intent = new Intent(Login.this, Register.class);
-                startActivity(intent);
+                // Handle new account creation
             }
         });
     }
 
-    private boolean isValidEmail(CharSequence email) {
-        return !TextUtils.isEmpty(email) && Patterns.EMAIL_ADDRESS.matcher(email).matches();
-    }
-
-    private boolean isValidPassword(String password) {
-        return PASSWORD_PATTERN.matcher(password).matches();
-    }
-
-    // This is where you would add your server-side authentication logic
-    private void authenticateUser(final String email, final String password) {
-        // Replace this with your actual authentication logic, e.g., checking with a server
-        boolean authenticationResult = isValidUser(email, password);
-
-        if (authenticationResult) {
-            // Authentication successful, start the Homepage activity
-            Intent intent = new Intent(Login.this, Homepage.class);
-            startActivity(intent);
-        } else {
-            // Authentication failed, show an error message
-            Toast.makeText(Login.this, "Login failed, please try again", Toast.LENGTH_SHORT).show();
+    private void AllowUserToLogin() {
+        String email = emailEditText.getText().toString().trim();
+        String password = passwordEditText.getText().toString();
+        if (TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
+            Toast.makeText(Login.this, "Please enter email and password", Toast.LENGTH_SHORT).show();
+            return;
         }
+
+        // Sign out any currently signed-in user
+        mAuth.signOut();
+
+        // Show progress dialog
+        loadingBar.setTitle("Sign In");
+        loadingBar.setMessage("Please wait, logging in...");
+        loadingBar.show();
+
+        // Authenticate user using Firebase Authentication
+        mAuth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    loadingBar.dismiss();
+                    if (task.isSuccessful()) {
+                        // Authentication successful, proceed to the main activity
+                        sendToMainActivity();
+                        Toast.makeText(Login.this, "Welcome to Delectables", Toast.LENGTH_SHORT).show();
+                    } else {
+                        // Authentication failed, show an error message
+                        Exception exception = task.getException();
+                        Toast.makeText(Login.this, "Error: " + exception.getMessage(), Toast.LENGTH_SHORT).show();
+                        exception.printStackTrace(); // Print the exception details for debugging
+                    }
+                });
+
     }
 
-    // Replace this with your actual authentication logic, e.g., checking with a server
-    private boolean isValidUser(String email, String password) {
-        return email.equals("user") && password.equals("123");
+    private void sendToMainActivity() {
+        Intent mainIntent = new Intent(Login.this, profile.class);
+        startActivity(mainIntent);
+        finish(); // Close the current activity
     }
 }

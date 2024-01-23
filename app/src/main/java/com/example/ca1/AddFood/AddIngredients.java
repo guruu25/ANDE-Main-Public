@@ -1,10 +1,13 @@
 package com.example.ca1.AddFood;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -14,16 +17,38 @@ import java.util.List;
 
 public class AddIngredients extends AppCompatActivity {
 
+    private EditText editTextIngredient;
+    private DatabaseHandler db;
+
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_add_ingredients);
 
+        editTextIngredient = findViewById(R.id.editTextIngredient);
+        Button addIngredientButton = findViewById(R.id.addIngredientButton);
+        Button submitButton = findViewById(R.id.submitButton);
 
+        db = new DatabaseHandler(this);
 
-        // Set up button click listeners
-        Button listContactsButton = findViewById(R.id.submitButton);
-        listContactsButton.setOnClickListener(new View.OnClickListener() {
+        addIngredientButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Add the ingredient to the database
+                String ingredientName = editTextIngredient.getText().toString().trim();
+                if (!ingredientName.isEmpty()) {
+                    db.addFood(new Contact(ingredientName));
+                    editTextIngredient.getText().clear();
+                    Toast.makeText(AddIngredients.this, "Ingredient added", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(AddIngredients.this, "Please enter an ingredient", Toast.LENGTH_SHORT).show();
+                }
+                refreshContactList(); // Refresh the displayed list
+            }
+        });
+
+        submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 // Start RecycleViewActivity
@@ -42,7 +67,6 @@ public class AddIngredients extends AppCompatActivity {
     }
 
     private void refreshContactList() {
-        DatabaseHandler db = new DatabaseHandler(this);
         List<Contact> contacts = db.getAllFood();
 
         for (Contact cn : contacts) {

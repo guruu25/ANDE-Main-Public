@@ -42,11 +42,14 @@
             android:src="@drawable/default_profile_picture" />
 
         <EditText
-            android:id="@+id/profile_username"
+            android:id="@+id/profile_change_email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/profile_image_view"
-            android:layout_margin="10dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/edit_text_rounded_corner"
             android:elevation="5dp"
             android:hint="Email"
@@ -54,22 +57,25 @@
             android:padding="10dp" />
 
         <EditText
-            android:id="@+id/profile_password"
+            android:id="@+id/profile_change_username"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/profile_username"
-            android:layout_margin="10dp"
+            android:layout_below="@id/profile_change_email"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
             android:background="@drawable/edit_text_rounded_corner"
             android:elevation="5dp"
             android:enabled="false"
-            android:hint="Password"
+            android:hint="Username"
             android:inputType="text"
             android:padding="10dp" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="100dp"
-            android:layout_below="@id/profile_password"
+            android:layout_below="@id/profile_change_username"
             android:layout_marginTop="20dp"
             android:gravity="center_vertical"
             android:orientation="vertical">
