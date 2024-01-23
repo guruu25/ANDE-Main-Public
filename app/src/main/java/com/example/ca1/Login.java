@@ -2,6 +2,7 @@ package com.example.ca1;
 
 import android.app.ProgressDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
@@ -13,21 +14,20 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class Login extends AppCompatActivity {
     private EditText emailEditText, passwordEditText;
     private Button loginButton;
     private TextView resetPW, newAcc;
     private ProgressDialog loadingBar;
-    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        mAuth = FirebaseAuth.getInstance();
 
         emailEditText = findViewById(R.id.emailEditText);
         passwordEditText = findViewById(R.id.passwordEditText);
@@ -60,36 +60,46 @@ public class Login extends AppCompatActivity {
 
     private void AllowUserToLogin() {
         String email = emailEditText.getText().toString().trim();
-        String password = passwordEditText.getText().toString();
+        String password = passwordEditText.getText().toString().trim();
         if (TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
-            Toast.makeText(Login.this, "Please enter email and password", Toast.LENGTH_SHORT).show();
+            Toast.makeText(Login.this, "Please enter username and password", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Sign out any currently signed-in user
-        mAuth.signOut();
-
         // Show progress dialog
-        loadingBar.setTitle("Sign In");
-        loadingBar.setMessage("Please wait, logging in...");
+        loadingBar.setTitle("Login");
+        loadingBar.setMessage("Please wait, checking credentials...");
+        loadingBar.setCanceledOnTouchOutside(false);
         loadingBar.show();
 
-        // Authenticate user using Firebase Authentication
-        mAuth.signInWithEmailAndPassword(email, password)
-                .addOnCompleteListener(this, task -> {
+        // Query Firestore to validate user credentials
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        db.collection("users")
+                .whereEqualTo("email", email)
+                .whereEqualTo("password", password)
+                .get()
+                .addOnCompleteListener(task -> {
                     loadingBar.dismiss();
-                    if (task.isSuccessful()) {
-                        // Authentication successful, proceed to the main activity
+                    if (task.isSuccessful() && !task.getResult().isEmpty()) {
+                        // Authentication successful
+                        DocumentSnapshot document = task.getResult().getDocuments().get(0);
+                        String userDocId = document.getId();
+                        // Save the userDocId in SharedPreferences
+                        saveUserDocumentId(userDocId);
                         sendToMainActivity();
                         Toast.makeText(Login.this, "Welcome to Delectables", Toast.LENGTH_SHORT).show();
                     } else {
-                        // Authentication failed, show an error message
-                        Exception exception = task.getException();
-                        Toast.makeText(Login.this, "Error: " + exception.getMessage(), Toast.LENGTH_SHORT).show();
-                        exception.printStackTrace(); // Print the exception details for debugging
+                        // Authentication failed
+                        Toast.makeText(Login.this, "Authentication failed. Please check your credentials", Toast.LENGTH_SHORT).show();
                     }
                 });
+    }
 
+    private void saveUserDocumentId(String userDocId) {
+        SharedPreferences sharedPreferences = getSharedPreferences("AppPrefs", MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putString("UserDocId", userDocId);
+        editor.apply();
     }
 
     private void sendToMainActivity() {
