@@ -1,6 +1,8 @@
 package com.example.ca1;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
@@ -31,12 +33,18 @@ import java.util.List;
 public class Homepage extends AppCompatActivity implements View.OnClickListener {
 
     private String categoryName;
+    private SharedPreferences preferences;
+
+    private static final String SHARED_PREFS_FILE = "AppPrefs";
+    private static final String USER_DOCUMENT_ID_KEY = "UserDocId";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_homepage);
 
+        preferences = getSharedPreferences(SHARED_PREFS_FILE, Context.MODE_PRIVATE);
+        String currentUserId = preferences.getString(USER_DOCUMENT_ID_KEY, null);
 
         // Find the TextView by its ID
         TextView moreCatTextView = findViewById(R.id.moreCat);
@@ -68,7 +76,6 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
 
         fetchAndDisplayRandomRecipe();
         fetchCategoryData();
-        String currentUserId = "6ToGqHklUCz37GIPL80E"; // Replace with the actual logged-in user's ID
         fetchAndDisplayChefProfiles(currentUserId);
     }
 

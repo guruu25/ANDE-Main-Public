@@ -27,27 +27,21 @@ public class profile extends AppCompatActivity {
     private ImageView profilePictureImageView;
 
     private FirebaseFirestore firestore;
-    private static final String USER_DOCUMENT_ID_KEY = "psnsxQtlzapfggMKaHc4";
     private SharedPreferences preferences;
+
+    private static final String SHARED_PREFS_FILE = "AppPrefs";
+    private static final String USER_DOCUMENT_ID_KEY = "UserDocId";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
-        // Retrieve user document ID from intent
-        String userDocumentId = getIntent().getStringExtra("userDocumentId");
-
-        // Initialize Firebase Firestore
         firestore = FirebaseFirestore.getInstance();
 
-        // Initialize SharedPreferences
-        preferences = getSharedPreferences("your_preference_file_key", Context.MODE_PRIVATE);
+        preferences = getSharedPreferences(SHARED_PREFS_FILE, Context.MODE_PRIVATE);
+        String userDocumentId = getUserDocumentId();
 
-        // Store user document ID in SharedPreferences
-        storeUserDocumentIdInLocalStorage(userDocumentId);
-
-        // Initialize views
         tvPosts = findViewById(R.id.tvPosts);
         textPosts = findViewById(R.id.textPosts);
         tvFollowers = findViewById(R.id.tvFollowers);
@@ -58,18 +52,26 @@ public class profile extends AppCompatActivity {
         profilePictureImageView = findViewById(R.id.profilePicture);
         editProfileButton = findViewById(R.id.editProfileButton);
 
-        // Set click listener for the "Edit Profile" button
+
         editProfileButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // Handle the click on "Edit Profile" button
-                Intent intent = new Intent(profile.this, editProfile.class);
-                startActivity(intent);
+                startActivity(new Intent(profile.this, editProfile.class));
             }
         });
 
-        // Fetch and display user data
-        fetchAndDisplayUserData(userDocumentId);
+        if (userDocumentId != null) {
+            fetchAndDisplayUserData(userDocumentId);
+        } else {
+            Log.e("profile", "No user document ID found in SharedPreferences.");
+            // Handle the case where there is no user ID found
+        }
+    }
+
+    // Method to retrieve the user document ID from SharedPreferences
+    private String getUserDocumentId() {
+        // Return the user document ID or null if not found
+        return preferences.getString(USER_DOCUMENT_ID_KEY, null);
     }
 
     // Method to fetch and display user data
@@ -167,7 +169,6 @@ public class profile extends AppCompatActivity {
                 .load(profilePictureUrl)
                 .circleCrop()
                 .placeholder(R.drawable.placeholder_image) // You can set a placeholder image
-                .error(R.drawable.error_image) // You can set an error image
                 .into(profilePictureImageView);
     }
 

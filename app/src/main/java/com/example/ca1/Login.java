@@ -103,7 +103,7 @@ public class Login extends AppCompatActivity {
     }
 
     private void sendToMainActivity() {
-        Intent mainIntent = new Intent(Login.this, profile.class);
+        Intent mainIntent = new Intent(Login.this, Homepage.class);
         startActivity(mainIntent);
         finish(); // Close the current activity
     }
