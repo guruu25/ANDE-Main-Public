@@ -1,5 +1,6 @@
 package com.example.ca1;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,6 +9,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
 
@@ -31,14 +34,26 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
     public void onBindViewHolder(@NonNull FeedViewHolder holder, int position) {
         final Feeds feed = mFeeds.get(position);
 
-        holder.itemView.setOnClickListener(v -> mItemClickListener.onItemClicked(feed));
+        // Set the click listener to redirect to the RecipeCover activity
+        holder.itemView.setOnClickListener(v -> {
+            // Start RecipeCover Activity and pass the recipe document ID
+            Intent intent = new Intent(v.getContext(), RecipeCover.class);
+            intent.putExtra("recipeDocumentId", feed.getDocumentId());
+            v.getContext().startActivity(intent);
+        });
 
+        // Set the data on the views
         holder.textViewFoodName.setText(feed.getFoodName());
         holder.textViewCategory.setText(feed.getCategory());
         holder.textViewDescription.setText(feed.getDescription());
-        holder.imageViewFood.setImageResource(feed.getFoodImageResId());
+
+        // Use Glide to load the image from the URL into the ImageView
+        Glide.with(holder.itemView.getContext())
+                .load(feed.getImageUrl())
+                .into(holder.imageViewFood);
+
         holder.textViewAvgRating.setText(String.valueOf(feed.getAvgRating()));
-        // Set star icon if applicable
+        // If using star icon, uncomment the following line
         // holder.imageViewStar.setImageResource(R.drawable.ic_star_icon);
     }
 
@@ -62,7 +77,7 @@ public class FeedAdapter extends RecyclerView.Adapter<FeedAdapter.FeedViewHolder
             textViewDescription = itemView.findViewById(R.id.description);
             imageViewFood = itemView.findViewById(R.id.foodImg);
             textViewAvgRating = itemView.findViewById(R.id.avgRating);
-            // imageViewStar = itemView.findViewById(R.id.star_icon); // Uncomment if using
+
         }
     }
 

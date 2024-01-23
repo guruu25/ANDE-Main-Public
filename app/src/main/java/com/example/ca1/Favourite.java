@@ -1,20 +1,14 @@
 package com.example.ca1;
 
-
 public class Favourite {
     private String foodName;
     private String description;
-    private String category;
     private double avgRating;
-    private int foodImage; // Resource ID for the image
+    private String foodImg;
+    private String categoryName, savedRecipeId;
 
-    // Constructor
-    public Favourite(String foodName, String description, String category, double avgRating, int foodImage) {
-        this.foodName = foodName;
-        this.description = description;
-        this.category = category;
-        this.avgRating = avgRating;
-        this.foodImage = foodImage;
+    public Favourite() {
+        // Firestore requires a no-arg constructor
     }
 
     // Getters and setters
@@ -34,14 +28,6 @@ public class Favourite {
         this.description = description;
     }
 
-    public String getCategory() {
-        return category;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
-    }
-
     public double getAvgRating() {
         return avgRating;
     }
@@ -50,11 +36,28 @@ public class Favourite {
         this.avgRating = avgRating;
     }
 
-    public int getFoodImage() {
-        return foodImage;
+    public String getFoodImg() {
+        return foodImg;
     }
 
-    public void setFoodImage(int foodImage) {
-        this.foodImage = foodImage;
+    public void setFoodImg(String foodImg) {
+        this.foodImg = foodImg;
+    }
+
+    public String getCategoryName() {
+        return categoryName;
+    }
+
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
+    }
+
+    public String getSavedRecipeId() {
+        ;
+        return savedRecipeId;
+    }
+
+    public void setSavedRecipeId(String savedRecipeId) {
+        this.savedRecipeId = savedRecipeId; // Add this setter method
     }
 }
