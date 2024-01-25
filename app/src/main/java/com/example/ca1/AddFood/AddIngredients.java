@@ -20,7 +20,7 @@ public class AddIngredients extends AppCompatActivity {
     private EditText editTextIngredient;
     private DatabaseHandler db;
 
-    @SuppressLint("MissingInflatedId")
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

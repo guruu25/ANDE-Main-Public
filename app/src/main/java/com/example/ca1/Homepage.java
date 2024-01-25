@@ -333,7 +333,7 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
             startActivity(i);
         }
         if (id == R.id.profile_btn) {
-            Intent i = new Intent(this, Homepage.class); // change
+            Intent i = new Intent(this, profile.class); // change
             startActivity(i);
         }
         if (id == R.id.filter_btn) {

@@ -1,9 +1,11 @@
 package com.example.ca1;
 
-import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -25,10 +27,15 @@ import java.util.Map;
 
 public class editProfile extends AppCompatActivity {
 
-    private EditText newEmailEditText, newPasswordEditText, newUsernameEditText; // Add other EditText fields as needed
-
+    private EditText newEmailEditText, newUsernameEditText; // Remove unused newPasswordEditText
     private FirebaseFirestore firestore;
-    private FirebaseUser currentUser;
+
+    private SharedPreferences preferences;
+
+    private String currentUserId;
+    private static final String TAG = "EditProfile";
+    private static final String SHARED_PREFS_FILE = "AppPrefs";
+    private static final String USER_DOCUMENT_ID_KEY = "UserDocId";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,8 +43,11 @@ public class editProfile extends AppCompatActivity {
         setContentView(R.layout.activity_edit_profile);
 
         firestore = FirebaseFirestore.getInstance();
-        currentUser = FirebaseAuth.getInstance().getCurrentUser();
 
+
+        preferences = getSharedPreferences(SHARED_PREFS_FILE, Context.MODE_PRIVATE);
+        currentUserId = preferences.getString(USER_DOCUMENT_ID_KEY, null);
+        
         ImageView backButton = findViewById(R.id.backArrow);
         Button updateProfileButton = findViewById(R.id.profle_update_btn);
         TextView logoutButton = findViewById(R.id.logout_btn);
@@ -82,7 +92,7 @@ public class editProfile extends AppCompatActivity {
 
     // Method to perform input validation
     private boolean isValidInput() {
-        // Validate new email, password, and username (you can add more validations for other fields)
+        // Validate new email and username (you can add more validations for other fields)
         String newEmail = newEmailEditText.getText().toString().trim();
         String newUsername = newUsernameEditText.getText().toString().trim();
 
@@ -97,56 +107,52 @@ public class editProfile extends AppCompatActivity {
         return true;
     }
 
+
     // Method to update the user profile in the Firebase user database
     private void updateProfile() {
         String newEmail = newEmailEditText.getText().toString().trim();
         String newUsername = newUsernameEditText.getText().toString().trim();
 
-        // Create a map with the updated user data
-        Map<String, Object> updatedData = new HashMap<>();
-        updatedData.put("username", newUsername);
+        // Fetch the user document ID
 
-        // Update the user email
-        currentUser.updateEmail(newEmail)
-                .addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(@NonNull Task<Void> task) {
-                        if (task.isSuccessful()) {
-                            // Email updated successfully, now update the username
-                            firestore.collection("users").document(currentUser.getUid())
-                                    .update(updatedData)
-                                    .addOnCompleteListener(new OnCompleteListener<Void>() {
-                                        @Override
-                                        public void onComplete(@NonNull Task<Void> task) {
-                                            if (task.isSuccessful()) {
-                                                // Username updated successfully
-                                                Toast.makeText(editProfile.this, "Email and username updated successfully", Toast.LENGTH_SHORT).show();
-                                                // You can navigate back to the profile activity or perform other actions
-                                            } else {
-                                                // Failed to update username
-                                                Toast.makeText(editProfile.this, "Failed to update username. Please try again.", Toast.LENGTH_SHORT).show();
-                                            }
-                                        }
-                                    });
+        if (currentUserId != null) {
+            Log.d(TAG, "User Document ID: " + currentUserId); // Log the user document ID
+
+            // Update the username directly in Firestore
+            Map<String, Object> updates = new HashMap<>();
+            updates.put("email", newEmail);
+            updates.put("username", newUsername);
+
+            firestore.collection("users").document(currentUserId)
+                    .update(updates)
+                    .addOnCompleteListener(updateTask -> {
+                        if (updateTask.isSuccessful()) {
+                            // Username updated successfully
+                            Toast.makeText(editProfile.this, "Email and username updated successfully", Toast.LENGTH_SHORT).show();
+                            // You can navigate back to the profile activity or perform other actions
                         } else {
-                            // Failed to update email
-                            Toast.makeText(editProfile.this, "Failed to update email. Please try again.", Toast.LENGTH_SHORT).show();
+                            // Failed to update username
+                            Toast.makeText(editProfile.this, "Failed to update username. Please try again.", Toast.LENGTH_SHORT).show();
                         }
-                    }
-                });
+                    });
+        } else {
+            // User or document ID not found
+            Toast.makeText(editProfile.this, "User or document ID not found. Please try again.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+
+
+
+    // Method to fetch the user document ID from SharedPreferences
+    private String getUserDocumentId() {
+        // Return the user document ID or null if not found
+        return preferences.getString(USER_DOCUMENT_ID_KEY, null);
     }
 
     // Method to validate the email format
     private boolean isValidEmail(String email) {
         // Add your email validation logic here
         return !TextUtils.isEmpty(email) && android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches();
-    }
-
-    // Method to validate the password using regex
-    private boolean isValidPassword(String password) {
-        // Use your preferred password validation regex
-        // For example, requiring at least 8 characters, including one uppercase letter, one lowercase letter, and one digit
-        String passwordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)[a-zA-Z\\d]{8,}$";
-        return password.matches(passwordRegex);
     }
 }

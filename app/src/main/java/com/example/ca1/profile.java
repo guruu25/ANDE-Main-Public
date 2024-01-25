@@ -172,10 +172,4 @@ public class profile extends AppCompatActivity {
                 .into(profilePictureImageView);
     }
 
-    // Method to store user document ID in SharedPreferences
-    private void storeUserDocumentIdInLocalStorage(String userDocumentId) {
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.putString(USER_DOCUMENT_ID_KEY, userDocumentId);
-        editor.apply();
-    }
 }
