@@ -6,27 +6,26 @@
     android:layout_height="match_parent"
     tools:context=".Quiz">
 
-    <ImageView
-        android:layout_width="match_parent"
+    <fragment
+        android:id="@+id/fragment_tasklist"
+        class="com.example.ca1.QuizList"
+        android:layout_width="152dp"
         android:layout_height="match_parent"
-        android:src="@mipmap/quiz_background"
-        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/fragment_detailtask"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <fragment
+        android:id="@+id/fragment_detailtask"
+        class="com.example.ca1.QuizDetails"
+        android:layout_width="231dp"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintVertical_bias="1.0" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#88000000"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
-
-
-
-
-    <!-- Add more buttons as needed with appropriate constraints -->
 </androidx.constraintlayout.widget.ConstraintLayout>

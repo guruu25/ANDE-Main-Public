@@ -65,6 +65,19 @@
             android:name=".AddFood.AddIngredients"
             android:exported="false" />
         <activity
+            android:name=".AddFood.RecycleViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".Cart.addToCart"
+            android:exported="false" />
+
+        <activity
+            android:name=".Cart.CartRecycleViewActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AddInstructions"
+            android:exported="false" />
+        <activity
             android:name=".editProfile"
             android:exported="false" />
         <activity

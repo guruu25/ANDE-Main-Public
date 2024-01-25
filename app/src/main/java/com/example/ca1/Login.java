@@ -53,7 +53,8 @@ public class Login extends AppCompatActivity {
         newAcc.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Handle new account creation
+                Intent mainIntent = new Intent(Login.this, Register.class);
+                startActivity(mainIntent);
             }
         });
     }

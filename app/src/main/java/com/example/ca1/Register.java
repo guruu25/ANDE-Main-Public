@@ -2,12 +2,19 @@ package com.example.ca1;
 
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.content.Intent;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class Register extends AppCompatActivity {
     private EditText nameEditText;
@@ -29,31 +36,6 @@ public class Register extends AppCompatActivity {
         confirmPasswordEditText = findViewById(R.id.confirmPasswordEditText);
         registerButton = findViewById(R.id.registerButton);
         loginText = findViewById(R.id.loginText);
-
-        // Set a click listener for the registration button
-        registerButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // Get the user inputs
-                String name = nameEditText.getText().toString();
-                String email = emailEditText.getText().toString();
-                String password = passwordEditText.getText().toString();
-                String confirmPassword = confirmPasswordEditText.getText().toString();
-
-                // Perform registration validation (you can add more validation here)
-                if (name.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
-                    // Show an error message if any field is empty
-                    Toast.makeText(Register.this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
-                } else if (!password.equals(confirmPassword)) {
-                    // Show an error message if passwords don't match
-                    Toast.makeText(Register.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
-                } else {
-                    // Registration successful, you can proceed to the next activity (e.g., Homepage)
-                    Intent intent = new Intent(Register.this, Quiz.class);
-                    startActivity(intent);
-                }
-            }
-        });
 
         // Set a click listener for the "Already have an account? Login" text view
         loginText.setOnClickListener(new View.OnClickListener() {
@@ -83,12 +65,36 @@ public class Register extends AppCompatActivity {
                     // Show an error message if passwords don't match
                     Toast.makeText(Register.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
                 } else {
-                    // Registration successful, navigate to the PreQuiz activity
+                    // Registration successful, create a new user in the "users" collection
+                    addUserToFirestore(name, email);
+
+                    // Navigate to the PreQuiz activity or any other activity as needed
                     Intent intent = new Intent(Register.this, Pre_Quiz.class);
                     startActivity(intent);
                 }
             }
         });
+    }
 
+    private void addUserToFirestore(String name, String email) {
+        // Initialize Firestore
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        // Create a new user document in the "users" collection
+        Map<String, Object> user = new HashMap<>();
+        user.put("name", name);
+        user.put("email", email);
+
+        // Add the user document to the collection
+        db.collection("users")
+                .add(user)
+                .addOnSuccessListener(documentReference -> {
+                    // Document added successfully
+                    Log.d("Register", "User added with ID: " + documentReference.getId());
+                })
+                .addOnFailureListener(e -> {
+                    // Handle errors here
+                    Log.e("Register", "Error adding user", e);
+                });
     }
 }

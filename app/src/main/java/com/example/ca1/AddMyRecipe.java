@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -56,9 +57,6 @@ public class AddMyRecipe extends AppCompatActivity {
                 // Save data to SharedPreferences
                 saveToLocalStorage(foodName, description);
 
-                // For simplicity, this example just shows a Toast
-                String message = "Food Name: " + foodName + "\nDescription: " + description;
-                showToast(message);
 
                 // Start AddIngredients activity
                 Intent intent = new Intent(AddMyRecipe.this, AddIngredients.class);
@@ -86,8 +84,7 @@ public class AddMyRecipe extends AppCompatActivity {
                 String storedDescription = preferences.getString("description", "");
 
                 // Display the stored data in a Toast
-                String message = "Stored Food Name: " + storedFoodName + "\nStored Description: " + storedDescription;
-                showToast(message);
+
                 Intent intent = new Intent(AddMyRecipe.this, AddIngredients.class);
                 startActivity(intent);
 
@@ -108,16 +105,22 @@ public class AddMyRecipe extends AppCompatActivity {
     }
 
     private void saveToLocalStorage(String foodName, String description) {
-        // Save data to SharedPreferences
-        SharedPreferences preferences = getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = preferences.edit();
-        editor.putString("foodName", foodName);
-        editor.putString("description", description);
-        editor.apply();
+        try {
+            // Save data to SharedPreferences
+            SharedPreferences preferences = getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = preferences.edit();
+            editor.putString("foodName", foodName);
+            editor.putString("description", description);
+
+            // Use commit() for synchronous save
+            editor.commit();
+
+            // Log the values
+            Log.d("SaveToLocalStorage", "foodName: " + foodName);
+            Log.d("SaveToLocalStorage", "description: " + description);
+        } catch (Exception e) {
+            Log.e("SaveToLocalStorage", "Error saving to SharedPreferences", e);
+        }
     }
 
-    private void showToast(String message) {
-        // Helper method to show a Toast
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-    }
 }

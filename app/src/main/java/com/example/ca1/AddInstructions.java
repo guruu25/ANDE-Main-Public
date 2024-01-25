@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
@@ -17,6 +18,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 //import com.example.ca1.AddFood.Recipe;
 import com.example.ca1.AddFood.RecycleViewActivity;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 //import com.google.firebase.database.DatabaseReference;
 //import com.google.firebase.database.FirebaseDatabase;
 
@@ -54,7 +60,7 @@ public class AddInstructions extends AppCompatActivity {
                 saveToLocalStorage("instructions", instructions);
 
                 // Upload all data to Firebase
-//                uploadDataToFirebase();
+                addRecipeToFirebase();
 
                 // Create an Intent to navigate back to the homepage
                 Intent intent = new Intent(AddInstructions.this, Homepage.class);
@@ -87,30 +93,55 @@ public class AddInstructions extends AppCompatActivity {
         editor.apply();
     }
 
-//    private void uploadDataToFirebase() {
-//        // Retrieve data from local storage
-//        SharedPreferences preferences = getSharedPreferences("MyRecipePreferences", Context.MODE_PRIVATE);
-//
-//        // Ensure that the values are available before retrieving
-//        String foodName = preferences.getString("foodName", "");
-//        String description = preferences.getString("description", "");
-//        String imageUrl = preferences.getString("imageUrl", "");
-//        String instructions = preferences.getString("instructions", "");
-//
-//        // Check if any of the values is empty before proceeding
-//        if (!foodName.isEmpty() && !description.isEmpty() && !imageUrl.isEmpty() && !instructions.isEmpty()) {
-//            // Upload data to Firebase
-//            FirebaseDatabase database = FirebaseDatabase.getInstance();
-//            DatabaseReference recipesRef = database.getReference("recipes");
-//
-//            Recipe recipe = new Recipe(foodName, description, imageUrl, instructions);
-//            recipesRef.push().setValue(recipe);
-//
-//            // Clear data from local storage after uploading
-//            preferences.edit().clear().apply();
-//        } else {
-//            // Handle the case where one or more values are empty
-//            Toast.makeText(this, "Please fill in all the details before posting.", Toast.LENGTH_SHORT).show();
-//        }
-//    }
+
+
+    private void addRecipeToFirebase() {
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        // Retrieve data from MyListPreferences
+        String myListData = getMyListData();
+
+        // Retrieve data from MyRecipePreferences
+        String myRecipeData = getMyRecipeData();
+
+        // Concatenate data from both preferences
+        String concatenatedData = myListData + myRecipeData;
+
+        // Log the concatenated data
+        Log.d("ConcatenatedData", concatenatedData);
+
+        // Create a new recipe in the "recipes" collection
+        DocumentReference newRecipeRef = db.collection("recipes").document();
+
+        // Create a new recipe item with the concatenated data
+        Map<String, Object> recipeData = new HashMap<>();
+        recipeData.put("concatenatedData", concatenatedData);
+
+        // Add the new item to the recipes collection
+        newRecipeRef.set(recipeData)
+                .addOnSuccessListener(aVoid -> {
+                    // Successfully added to the recipes collection
+                    // You can add any further actions or navigate to another screen
+                    Log.d("AddToRecipes", "Recipe added successfully");
+                })
+                .addOnFailureListener(e -> {
+                    // Handle any errors here
+                    Log.e("AddToRecipes", "Error adding recipe", e);
+                });
+    }
+
+
+    // Example method to retrieve data from MyListPreferences
+    private String getMyListData() {
+        SharedPreferences sharedPreferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
+        return "MyListData";
+    }
+
+    // Example method to retrieve data from MyRecipePreferences
+    private String getMyRecipeData() {
+        SharedPreferences sharedPreferences = getSharedPreferences("MyRecipePreferences", Context.MODE_PRIVATE);
+        return "MyRecipeData";
+    }
+
+
 }
