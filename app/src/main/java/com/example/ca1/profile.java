@@ -134,8 +134,12 @@ public class profile extends AppCompatActivity {
                             DocumentSnapshot document = task.getResult();
                             if (document.exists()) {
                                 // Extract data from the user document
-                                String followers = String.valueOf(document.getLong("followers"));
-                                String following = String.valueOf(document.getLong("following"));
+                                Long followersLong = document.getLong("followers");
+                                Long followingLong = document.getLong("following");
+
+                                // Handle null values for followers and following
+                                String followers = (followersLong != null) ? String.valueOf(followersLong) : "0";
+                                String following = (followingLong != null) ? String.valueOf(followingLong) : "0";
 
                                 // Display user data including the posts count, followers, and following
                                 displayUserData(username, String.valueOf(postsCount), followers, following, profilePictureUrl);
@@ -150,6 +154,7 @@ public class profile extends AppCompatActivity {
                     }
                 });
     }
+
 
     // Method to display user data
     private void displayUserData(String username, String posts, String followers, String following, String profilePictureUrl) {
