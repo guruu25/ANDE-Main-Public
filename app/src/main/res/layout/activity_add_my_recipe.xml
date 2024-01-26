@@ -26,7 +26,7 @@
         <ImageView
             android:id="@+id/imageView"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="182dp"
             android:layout_below="@id/backArrow"
             android:layout_marginTop="16dp"
             android:background="#FFFFFF"
@@ -63,9 +63,48 @@
             android:textColor="#000000" />
 
         <EditText
-            android:id="@+id/editTextDescription"
+            android:id="@+id/editPrepTime"
             android:layout_width="match_parent"
-            android:layout_height="80dp"
+            android:layout_height="40dp"
+            android:layout_below="@id/btnChooseImage"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="138dp"
+            android:layout_marginEnd="16dp"
+            android:background="#FFFFFF"
+            android:hint="Prep Time"
+            android:padding="8dp"
+            android:textColor="#000000" />
+
+        <EditText
+            android:id="@+id/editServingSize"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_below="@id/btnChooseImage"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="189dp"
+            android:layout_marginEnd="16dp"
+            android:background="#FFFFFF"
+            android:hint="Serving size"
+            android:padding="8dp"
+            android:textColor="#000000" />
+
+        <EditText
+            android:id="@+id/editCalories"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_below="@id/btnChooseImage"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="242dp"
+            android:layout_marginEnd="16dp"
+            android:background="#FFFFFF"
+            android:hint="Calories"
+            android:padding="8dp"
+            android:textColor="#000000" />
+
+        <EditText
+            android:id="@+id/editTextDescription"
+            android:layout_width="379dp"
+            android:layout_height="62dp"
             android:layout_below="@id/editTextFoodName"
             android:layout_marginStart="16dp"
             android:layout_marginTop="8dp"

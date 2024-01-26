@@ -133,6 +133,9 @@ public class AddInstructions extends AppCompatActivity {
         recipeDataMap.put("description", rPref.get("description"));
         recipeDataMap.put("title", rPref.get("foodName"));
         recipeDataMap.put("Instructions", rPref.get("instructions"));
+        recipeDataMap.put("calories", rPref.get("Calories"));
+        recipeDataMap.put("prepTime", rPref.get("PrepTime"));
+        recipeDataMap.put("servingPax", rPref.get("ServingSize"));
         recipeDataMap.put("ingredients", ingredients);
 
         // Add the new item to the recipes collection
@@ -147,12 +150,4 @@ public class AddInstructions extends AppCompatActivity {
                     Log.e("AddToRecipes", "Error adding recipe", e);
                 });
     }
-
-    // Example method to retrieve data from MyListPreferences
-    private String getMyListData() {
-        SharedPreferences sharedPreferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
-        return "MyListData";
-    }
-
-
 }
