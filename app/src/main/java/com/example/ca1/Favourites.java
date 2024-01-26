@@ -1,5 +1,7 @@
 package com.example.ca1;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 
@@ -20,6 +22,10 @@ public class Favourites extends AppCompatActivity {
     private RecyclerView recyclerView;
     private FavouriteAdapter adapter;
     private List<Favourite> favouriteList;
+    private SharedPreferences preferences;
+    private static final String SHARED_PREFS_FILE = "AppPrefs";
+    private static final String USER_DOCUMENT_ID_KEY = "UserDocId";
+    private String userId;
     private FirebaseFirestore db;
 
 
@@ -27,7 +33,8 @@ public class Favourites extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_favourites);
-
+        preferences = getSharedPreferences(SHARED_PREFS_FILE, Context.MODE_PRIVATE);
+        userId = preferences.getString(USER_DOCUMENT_ID_KEY, null);
         recyclerView = findViewById(R.id.favList);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         favouriteList = new ArrayList<>();
@@ -36,12 +43,10 @@ public class Favourites extends AppCompatActivity {
 
         db = FirebaseFirestore.getInstance();
         loadFavourites();
-
-
     }
 
     public void removeRecipeFromWishlist(String savedRecipeId) {
-        String userId = "6ToGqHklUCz37GIPL80E"; // Replace with the actual logic to get the user's ID
+
 
         CollectionReference wishlistRef = db.collection("users").document(userId).collection("wishlist");
 
@@ -82,8 +87,6 @@ public class Favourites extends AppCompatActivity {
 
 
     private void loadFavourites() {
-        String userId = "6ToGqHklUCz37GIPL80E"; // Replace with the actual logic to get the user's ID
-
         db.collection("users").document(userId).collection("wishlist")
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
@@ -93,11 +96,14 @@ public class Favourites extends AppCompatActivity {
                         String wishlistDocId = wishlistDoc.getId();
                         if (savedRecipeRef != null) {
                             fetchRecipeDetails(savedRecipeRef);
+                        } else {
+                            Log.e("Favourites", "savedRecipeRef is null for document " + wishlistDocId);
                         }
                     }
                 })
                 .addOnFailureListener(e -> Log.e("Favourites", "Error loading favourites", e));
     }
+
 
     private void fetchRecipeDetails(DocumentReference savedRecipeRef) {
         savedRecipeRef.get()
