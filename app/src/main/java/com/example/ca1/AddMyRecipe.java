@@ -49,6 +49,7 @@ public class AddMyRecipe extends AppCompatActivity {
         btnAddFood.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                Log.d("AddFoodClicked", "Clicked!");
                 // Code to add food (you can save the details in a database, etc.)
                 String foodName = editTextFoodName.getText().toString();
                 String description = editTextDescription.getText().toString();
@@ -58,7 +59,7 @@ public class AddMyRecipe extends AppCompatActivity {
                 saveToLocalStorage(foodName, description);
 
 
-                // Start AddIngredients activity
+//                 Start AddIngredients activity
                 Intent intent = new Intent(AddMyRecipe.this, AddIngredients.class);
                 startActivity(intent);
             }
@@ -71,23 +72,6 @@ public class AddMyRecipe extends AppCompatActivity {
                 // Navigate back to Homepage activity
                 Intent intent = new Intent(AddMyRecipe.this, Homepage.class);
                 startActivity(intent);
-            }
-        });
-
-        ImageButton btnShowStoredData = findViewById(R.id.forwardArrow);
-        btnShowStoredData.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                // Retrieve data from SharedPreferences
-                SharedPreferences preferences = getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
-                String storedFoodName = preferences.getString("foodName", "");
-                String storedDescription = preferences.getString("description", "");
-
-                // Display the stored data in a Toast
-
-                Intent intent = new Intent(AddMyRecipe.this, AddIngredients.class);
-                startActivity(intent);
-
             }
         });
     }

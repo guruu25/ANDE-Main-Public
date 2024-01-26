@@ -21,7 +21,7 @@ public class SplashScreen extends AppCompatActivity {
                     e.printStackTrace();
                 } finally {
                     // Launch the MainActivity class
-                    Intent intent = new Intent(SplashScreen.this, Pre_Quiz.class);
+                    Intent intent = new Intent(SplashScreen.this, AddMyRecipe.class);
                     startActivity(intent);
                 }
             }

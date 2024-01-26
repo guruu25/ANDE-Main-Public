@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
@@ -38,9 +39,9 @@ public class RecycleViewActivity extends AppCompatActivity {
         bindContactsData();
 
         // Add dummy data
-        mContacts.add(new RecyclerItem(1, "BlueBerry"));
-        mContacts.add(new RecyclerItem(2, "Flour"));
-        mContacts.add(new RecyclerItem(2, "Eggs"));
+//        mContacts.add(new RecyclerItem(1, "BlueBerry"));
+//        mContacts.add(new RecyclerItem(2, "Flour"));
+//        mContacts.add(new RecyclerItem(2, "Eggs"));
 
         setUIRef();
     }
@@ -114,9 +115,17 @@ public class RecycleViewActivity extends AppCompatActivity {
         SharedPreferences preferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = preferences.edit();
 
+        for (RecyclerItem i : mContacts) {
+            Log.d("localStorageBefore", i.getContactName());
+        }
+
         // Iterate through the list and save each item
         for (RecyclerItem item : mContacts) {
-            editor.putString("item_" + item.getContactId(), item.getContactName());
+            editor.putString("ingredient_" + item.getContactId(), item.getContactName());
+        }
+
+        for (RecyclerItem i : mContacts) {
+            Log.d("localStorageAfter", i.getContactName());
         }
 
         // Apply the changes

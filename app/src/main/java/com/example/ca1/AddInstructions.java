@@ -21,6 +21,9 @@ import com.example.ca1.AddFood.RecycleViewActivity;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import org.checkerframework.checker.units.qual.A;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 //import com.google.firebase.database.DatabaseReference;
@@ -99,30 +102,45 @@ public class AddInstructions extends AppCompatActivity {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
         // Retrieve data from MyListPreferences
-        String myListData = getMyListData();
 
-        // Retrieve data from MyRecipePreferences
-        String myRecipeData = getMyRecipeData();
+        SharedPreferences preferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
+        Map<String, String> pref = (HashMap<String, String>)preferences.getAll();
+        ArrayList<String> ingredients = new ArrayList<>();
+        for (Map.Entry<String, String>  mymap: pref.entrySet()) {
+            String key = mymap.getKey();
+            String value = mymap.getValue();
+            ingredients.add(mymap.getValue());
+            Log.d("mapEntry", key + value);
+        }
 
-        // Concatenate data from both preferences
-        String concatenatedData = myListData + myRecipeData;
+        SharedPreferences sharedPreferences = getSharedPreferences("MyRecipePreferences", Context.MODE_PRIVATE);
+        Map<String, String> rPref = (HashMap<String, String>)sharedPreferences.getAll();
+        for (Map.Entry<String, String>  rMap: rPref.entrySet()) {
+            String key = rMap.getKey();
+            String value = rMap.getValue();
+            Log.d("recipeEntry", key+ ": " + value);
+        }
 
-        // Log the concatenated data
-        Log.d("ConcatenatedData", concatenatedData);
+
+
+
 
         // Create a new recipe in the "recipes" collection
         DocumentReference newRecipeRef = db.collection("recipes").document();
 
-        // Create a new recipe item with the concatenated data
-        Map<String, Object> recipeData = new HashMap<>();
-        recipeData.put("concatenatedData", concatenatedData);
+        // Create a new recipe item with the data
+        Map<String, Object> recipeDataMap = new HashMap<>();
+        recipeDataMap.put("description", rPref.get("description"));
+        recipeDataMap.put("title", rPref.get("foodName"));
+        recipeDataMap.put("Instructions", rPref.get("instructions"));
+        recipeDataMap.put("ingredients", ingredients);
 
         // Add the new item to the recipes collection
-        newRecipeRef.set(recipeData)
+        newRecipeRef.set(recipeDataMap)
                 .addOnSuccessListener(aVoid -> {
                     // Successfully added to the recipes collection
                     // You can add any further actions or navigate to another screen
-                    Log.d("AddToRecipes", "Recipe added successfully");
+                    Log.d("AddToRecipes", "Recipe added successfully " + newRecipeRef.getId());
                 })
                 .addOnFailureListener(e -> {
                     // Handle any errors here
@@ -130,17 +148,10 @@ public class AddInstructions extends AppCompatActivity {
                 });
     }
 
-
     // Example method to retrieve data from MyListPreferences
     private String getMyListData() {
         SharedPreferences sharedPreferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
         return "MyListData";
-    }
-
-    // Example method to retrieve data from MyRecipePreferences
-    private String getMyRecipeData() {
-        SharedPreferences sharedPreferences = getSharedPreferences("MyRecipePreferences", Context.MODE_PRIVATE);
-        return "MyRecipeData";
     }
 
 
