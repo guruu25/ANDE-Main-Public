@@ -84,6 +84,7 @@ public class Register extends AppCompatActivity {
         Map<String, Object> user = new HashMap<>();
         user.put("name", name);
         user.put("email", email);
+        user.put("profilePicture", "https://firebasestorage.googleapis.com/v0/b/ande-f7f9d.appspot.com/o/chef3.png?alt=media&token=909b0a68-0d5f-4ef6-b8a6-2fa9e34508e8");
 
         // Add the user document to the collection
         db.collection("users")
