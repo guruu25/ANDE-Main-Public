@@ -1,5 +1,6 @@
 package com.example.ca1;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -64,11 +65,16 @@ public class Recipe extends AppCompatActivity {
             public void onClick(View v) {
                 // Handle Start Cooking button click
                 // Add your logic to navigate to the cooking activity
+                String documentId = getIntent().getStringExtra("recipeDocumentId");
+                Intent intent = new Intent(Recipe.this, RecipeTimer.class);
+                intent.putExtra("recipe_id", documentId);
+                startActivity(intent);
             }
         });
 
         // Retrieve data from Firestore
-        firestore.collection("recipes").document("LxWznIBuvFjoWyCl2dnj")
+        String documentId = getIntent().getStringExtra("recipeDocumentId");
+        firestore.collection("recipes").document(documentId)
                 .get()
                 .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
                     @Override

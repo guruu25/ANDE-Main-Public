@@ -375,8 +375,8 @@ public class RecipeCover extends AppCompatActivity implements View.OnClickListen
         }
         if (v.getId() == R.id.foodImg) {
             String documentId = getIntent().getStringExtra("recipeDocumentId");
-            Intent intent = new Intent(RecipeCover.this, Homepage.class);
-            intent.putExtra("recipe_id", documentId);
+            Intent intent = new Intent(RecipeCover.this, Recipe.class);
+            intent.putExtra("recipeDocumentId", documentId);
             startActivity(intent);
         }
         if (v.getId() == R.id.textViewSeeAll) {
