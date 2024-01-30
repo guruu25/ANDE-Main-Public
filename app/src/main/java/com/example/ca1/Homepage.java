@@ -497,7 +497,7 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
             startActivity(i);
         }
         if (id == R.id.post_btn) {
-            Intent i = new Intent(this, Homepage.class); // change
+            Intent i = new Intent(this, AddMyRecipe.class);
             startActivity(i);
         }
         if (id == R.id.shoppingList_btn) {
@@ -526,10 +526,6 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
         }
         if (v.getId() == R.id.wishlistBtn) {
             toggleRecipeInWishlist();
-        }
-        if (id == R.id.profile_btn) {
-            Intent i = new Intent(this, MyProfile.class);
-            startActivity(i);
         }
 
     }
