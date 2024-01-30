@@ -1,5 +1,6 @@
 package com.example.ca1;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -12,26 +13,21 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-//import com.example.ca1.AddFood.Recipe;
 import com.example.ca1.AddFood.RecycleViewActivity;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import org.checkerframework.checker.units.qual.A;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
-//import com.google.firebase.database.DatabaseReference;
-//import com.google.firebase.database.FirebaseDatabase;
 
-public class AddInstructions extends AppCompatActivity {
+public class AddInstructions extends  AppCompatActivity {
 
     private EditText editTextInstructions;
+    private EditText editTextTime;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +35,7 @@ public class AddInstructions extends AppCompatActivity {
         setContentView(R.layout.activity_add_instructions);
 
         editTextInstructions = findViewById(R.id.userInstructionsEditText);
+        editTextTime = findViewById(R.id.userTimeEditText);
 
         ImageButton btnBack = findViewById(R.id.backButtonInstructions);
         btnBack.setOnClickListener(new View.OnClickListener() {
@@ -56,11 +53,13 @@ public class AddInstructions extends AppCompatActivity {
         postButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                // Get the instructions entered by the user
+                // Get the instructions and time entered by the user
                 String instructions = editTextInstructions.getText().toString();
+                String time = editTextTime.getText().toString();
 
-                // Save instructions to local storage
+                // Save instructions and time to local storage
                 saveToLocalStorage("instructions", instructions);
+                saveTimeToLocalStorage("time", time);
 
                 // Upload all data to Firebase
                 addRecipeToFirebase();
@@ -96,7 +95,13 @@ public class AddInstructions extends AppCompatActivity {
         editor.apply();
     }
 
-
+    private void saveTimeToLocalStorage(String key, String value) {
+        // Save time data to SharedPreferences as a comma-separated string
+        SharedPreferences preferences = getSharedPreferences("MyRecipePreferences", Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = preferences.edit();
+        editor.putString(key, value);
+        editor.apply();
+    }
 
     private void addRecipeToFirebase() {
         FirebaseFirestore db = FirebaseFirestore.getInstance();

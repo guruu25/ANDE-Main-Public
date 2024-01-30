@@ -128,7 +128,19 @@
             android:orientation="horizontal">
 
 
-            <include layout="@layout/grid_main" />
+            <!-- Add this inside your layout file -->
+            <GridView
+                android:id="@+id/gridViewPosts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:numColumns="3"
+            android:horizontalSpacing="4dp"
+            android:verticalSpacing="4dp"
+            android:stretchMode="columnWidth"
+            android:layout_below="@id/textFollowing"
+            android:layout_marginTop="16dp"
+            />
+
         </LinearLayout>
 
         <!-- User's Posts (GridView or RecyclerView) -->

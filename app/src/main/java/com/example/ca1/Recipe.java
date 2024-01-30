@@ -1,11 +1,13 @@
 package com.example.ca1;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.RatingBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -13,6 +15,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.bumptech.glide.Glide;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -43,6 +46,8 @@ public class Recipe extends AppCompatActivity {
         TextView textRecipeContent = findViewById(R.id.textRecipeContent);
         ScrollView scrollViewRecipe = findViewById(R.id.scrollViewRecipe);
         Button btnStartCooking = findViewById(R.id.btnStartCooking);
+        TextView ingredients = findViewById(R.id.ingredientsLabel);
+        ImageView foodpic = findViewById(R.id.titleImage);
 
         // Set click listeners
         backArrow.setOnClickListener(new View.OnClickListener() {
@@ -74,6 +79,7 @@ public class Recipe extends AppCompatActivity {
 
         // Retrieve data from Firestore
         String documentId = getIntent().getStringExtra("recipeDocumentId");
+        Log.d("idnew", "onCreate: " + documentId);
         firestore.collection("recipes").document(documentId)
                 .get()
                 .addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
@@ -84,11 +90,16 @@ public class Recipe extends AppCompatActivity {
                             if (document.exists()) {
                                 // Extract data from the document and set it to your views
                                 titleFrenchToast.setText(document.getString("title"));
-                                caloriesLabel.setText("Calories: " + document.getString("calories"));
-                                servingSizeLabel.setText("Serving Size: " + document.getString("servingPax"));
-                                starRating.setRating(Float.parseFloat(document.getDouble("Rating").toString()));
-                                timeTakenLabel.setText("Time Taken: " + document.getString("prepTime"));
+                                caloriesLabel.setText("Calories: " + document.getDouble("calories"));
+                                servingSizeLabel.setText("Serving Size: " + document.getDouble("servingPax"));
+                                starRating.setRating(Float.parseFloat(document.getDouble("rating").toString()));
+                                timeTakenLabel.setText("Time Taken: " + document.getDouble("prepTime"));
                                 textRecipeContent.setText(formatInstructions(document.get("instructions")));
+                                ingredients.setText(formatInstructions(document.get("ingredients")));
+                                String imageUrl = document.getString("foodImg");
+                                Glide.with(Recipe.this)
+                                        .load(imageUrl)
+                                        .into(foodpic);
 
                                 // Log success
                                 Log.d("RecipeActivity", "DocumentSnapshot data retrieved successfully");
