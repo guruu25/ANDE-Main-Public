@@ -71,8 +71,9 @@ public class Recipe extends AppCompatActivity {
                 // Handle Start Cooking button click
                 // Add your logic to navigate to the cooking activity
                 String documentId = getIntent().getStringExtra("recipeDocumentId");
+                Log.d("HELBI", documentId);
                 Intent intent = new Intent(Recipe.this, RecipeTimer.class);
-                intent.putExtra("recipe_id", documentId);
+                intent.putExtra("recipeDocumentId", documentId);
                 startActivity(intent);
             }
         });
