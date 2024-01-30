@@ -86,6 +86,8 @@
             android:background="?android:attr/listDivider" />
 
         <FrameLayout
+            android:id="@+id/btnTakeQuizAgain"
+            android:onClick="onClick"
             android:layout_width="match_parent"
             android:layout_height="50dp">
 

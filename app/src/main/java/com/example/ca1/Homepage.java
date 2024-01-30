@@ -527,5 +527,10 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
         if (v.getId() == R.id.wishlistBtn) {
             toggleRecipeInWishlist();
         }
+        if (id == R.id.profile_btn) {
+            Intent i = new Intent(this, MyProfile.class);
+            startActivity(i);
+        }
+
     }
 }

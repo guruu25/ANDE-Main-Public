@@ -8,137 +8,165 @@
     android:background="@drawable/timer_gradient_list"
     tools:context=".RecipeTimer">
 
-    <FrameLayout
-        android:id="@+id/frameLayout"
-        android:layout_width="331dp"
-        android:layout_height="224dp"
-        android:layout_marginStart="40dp"
-        android:layout_marginTop="155dp"
-        android:layout_marginEnd="40dp"
-        android:background="@drawable/standard_border"
-        android:backgroundTint="@color/black_translucent"
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="616dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="20dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/switchTimerAutoplay">
 
-        <TextView
-            android:id="@+id/textViewTimerInstructions"
+        <FrameLayout
+            android:id="@+id/frameLayoutTimerInstructionsContainer"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginLeft="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginRight="8dp"
-            android:layout_marginBottom="8dp"
-            android:gravity="center"
-            android:text="1. (Dummy) Preheat the oven to 300 degrees F (150 degrees C). Lightly coat a baking dish with cooking spray."
-            android:textColor="@color/white"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-    </FrameLayout>
+            android:layout_height="121dp"
+            android:layout_weight="7">
 
-    <FrameLayout
-        android:id="@+id/frameLayoutTimerTime"
-        android:layout_width="217dp"
-        android:layout_height="94dp"
-        android:layout_marginStart="97dp"
-        android:layout_marginTop="70dp"
-        android:layout_marginEnd="97dp"
-        android:background="@drawable/standard_border"
-        android:backgroundTint="@color/darkblue_translucent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/frameLayout">
+            <FrameLayout
+                android:id="@+id/frameLayoutTimerInstructions"
+                android:layout_width="368dp"
+                android:layout_height="323dp"
+                android:layout_gravity="center"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="0dp"
+                android:layout_marginEnd="40dp"
+                android:background="@drawable/standard_border"
+                android:backgroundTint="@color/black_translucent">
 
-        <TextView
-            android:id="@+id/txtViewTimerTime"
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingLeft="16dp"
+                    android:paddingTop="16dp"
+                    android:paddingRight="16dp"
+                    android:paddingBottom="16dp">
+
+                    <TextView
+                        android:id="@+id/textViewTimerInstructions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:text="loading..."
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+                </ScrollView>
+            </FrameLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/frameLayoutTimerTimeContainer"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_marginLeft="8dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginRight="8dp"
-            android:layout_marginBottom="8dp"
-            android:gravity="center"
-            android:text="00:60:00"
-            android:textColor="@color/white"
-            android:textSize="40sp"
-            android:textStyle="bold" />
-    </FrameLayout>
+            android:layout_height="30dp"
+            android:layout_weight="2">
 
-    <ImageButton
-        android:id="@+id/imgBtnSkipNext"
-        android:layout_width="80dp"
-        android:layout_height="77dp"
-        android:layout_marginStart="22dp"
-        android:layout_marginTop="218dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="57dp"
-        android:background="@drawable/circle_shape"
-        android:backgroundTint="@color/darkpurple"
-        app:layout_constraintBottom_toBottomOf="parent"
+            <FrameLayout
+                android:id="@+id/frameLayoutTimerTime"
+                android:layout_width="217dp"
+                android:layout_height="84dp"
+                android:layout_gravity="center"
+                android:background="@drawable/standard_border"
+                android:backgroundTint="@color/darkblue_translucent">
+
+                <TextView
+                    android:id="@+id/txtViewTimerTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginRight="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center"
+                    android:text="00:00:00"
+                    android:textColor="@color/white"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
+
+        </FrameLayout>
+
+        <View
+            android:id="@+id/view2"
+            android:layout_width="match_parent"
+            android:layout_height="0px"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:layout_weight="2"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/imgBtnSkipBack"
+                android:layout_width="80dp"
+                android:layout_height="77dp"
+                android:layout_gravity="top"
+                android:layout_marginStart="17dp"
+                android:background="@drawable/circle_shape"
+                android:backgroundTint="@color/darkpurple"
+                android:clickable="false"
+                android:onClick="onClick"
+                app:srcCompat="@drawable/ic_skip_back" />
+
+            <ImageButton
+                android:id="@+id/imgBtnResetTimer"
+                android:layout_width="80dp"
+                android:layout_height="77dp"
+                android:layout_gravity="top"
+                android:layout_marginStart="18dp"
+                android:background="@drawable/circle_shape"
+                android:backgroundTint="@color/darkpurple"
+                android:onClick="onClick"
+                app:srcCompat="@drawable/ic_reset" />
+
+            <ImageButton
+                android:id="@+id/imgBtnPlay"
+                android:layout_width="80dp"
+                android:layout_height="77dp"
+                android:layout_gravity="top"
+                android:layout_marginStart="18dp"
+                android:background="@drawable/circle_shape"
+                android:backgroundTint="@color/darkpurple"
+                android:onClick="onClick"
+                app:srcCompat="@drawable/ic_play" />
+
+            <ImageButton
+                android:id="@+id/imgBtnSkipNext"
+                android:layout_width="80dp"
+                android:layout_height="77dp"
+                android:layout_gravity="center|top"
+                android:layout_marginStart="22dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/circle_shape"
+                android:backgroundTint="@color/darkpurple"
+                android:onClick="onClick"
+                app:srcCompat="@drawable/ic_skip_next" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <Switch
+        android:id="@+id/switchTimerAutoplay"
+        android:layout_width="106dp"
+        android:layout_height="72dp"
+        android:layout_marginStart="228dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="77dp"
+        android:scaleX="2"
+        android:scaleY="2"
+        android:text="Autoplay Off"
+        android:textColor="@color/black"
+        android:textSize="10sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/imgBtnPlay"
-        app:layout_constraintTop_toBottomOf="@+id/frameLayout"
-        app:srcCompat="@drawable/ic_skip_next" />
-
-    <ImageButton
-        android:id="@+id/imgBtnPlay"
-        android:onClick="onClick"
-        android:layout_width="80dp"
-        android:layout_height="77dp"
-        android:layout_marginStart="18dp"
-        android:layout_marginTop="54dp"
-        android:layout_marginBottom="57dp"
-        android:background="@drawable/circle_shape"
-        android:backgroundTint="@color/darkpurple"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/imgBtnExitTimer"
-        app:layout_constraintTop_toBottomOf="@+id/frameLayoutTimerTime"
-        app:srcCompat="@drawable/ic_play" />
-
-    <ImageButton
-        android:id="@+id/imgBtnPause"
-        android:layout_width="80dp"
-        android:layout_height="77dp"
-        android:layout_marginStart="18dp"
-        android:layout_marginTop="54dp"
-        android:layout_marginBottom="57dp"
-        android:background="@drawable/circle_shape"
-        android:backgroundTint="@color/darkpurple"
-        android:visibility="invisible"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/imgBtnExitTimer"
-        app:layout_constraintTop_toBottomOf="@+id/frameLayoutTimerTime"
-        app:srcCompat="@drawable/ic_pause" />
-
-    <ImageButton
-        android:id="@+id/imgBtnSkipBack"
-        android:layout_width="80dp"
-        android:layout_height="77dp"
-        android:layout_marginStart="17dp"
-        android:layout_marginTop="218dp"
-        android:layout_marginBottom="57dp"
-        android:background="@drawable/circle_shape"
-        android:backgroundTint="@color/darkpurple"
-        android:clickable="false"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/frameLayout"
-        app:srcCompat="@drawable/ic_skip_back" />
-
-    <ImageButton
-        android:id="@+id/imgBtnExitTimer"
-        android:layout_width="80dp"
-        android:layout_height="77dp"
-        android:layout_marginStart="18dp"
-        android:layout_marginTop="54dp"
-        android:layout_marginBottom="57dp"
-        android:background="@drawable/circle_shape"
-        android:backgroundTint="@color/red"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/imgBtnSkipBack"
-        app:layout_constraintTop_toBottomOf="@+id/frameLayoutTimerTime"
-        app:srcCompat="@drawable/ic_close" />
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

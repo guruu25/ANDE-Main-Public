@@ -10,15 +10,28 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="170dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="178dp"
         android:text="My Profile"
-        android:textSize="20sp"
+        android:textColor="@color/black"
+        android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.366"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/imageViewMyProfilePic"
+        android:layout_width="145dp"
+        android:layout_height="128dp"
+        android:layout_marginStart="148dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="149dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textViewMyProfileTitle"
+        app:srcCompat="@drawable/placeholder_profile_pic" />
 
     <TextView
         android:id="@+id/textViewMyProfileName"
@@ -27,25 +40,26 @@
         android:layout_marginStart="162dp"
         android:layout_marginTop="4dp"
         android:layout_marginEnd="163dp"
-        android:layout_marginBottom="4dp"
-        android:text="Jack Williams"
-        android:textSize="18sp"
+        android:text="loading..."
+        android:textColor="@color/black"
+        android:textSize="20sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/textViewMyProfileEmail"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.461"
+        app:layout_constraintHorizontal_bias="0.545"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/imageView6" />
+        app:layout_constraintTop_toBottomOf="@+id/imageViewMyProfilePic" />
 
     <TextView
         android:id="@+id/textViewMyProfileEmail"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="126dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="8dp"
         android:layout_marginEnd="126dp"
-        android:text="jack.williams@gmail.com"
+        android:text="loading..."
+        android:textColor="@color/darkgrey"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.495"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textViewMyProfileName" />
 
@@ -65,6 +79,7 @@
 
         <LinearLayout
             android:id="@+id/linearLayoutMyProfileReviews"
+            android:onClick="onClick"
             android:layout_width="100dp"
             android:layout_height="match_parent"
             android:orientation="vertical">
@@ -74,8 +89,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="20dp"
                 android:gravity="center"
-                android:text="0"
-                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -84,6 +99,7 @@
                 android:layout_height="20dp"
                 android:gravity="center"
                 android:text="Reviews"
+                android:textColor="@color/darkgrey"
                 android:textSize="16sp" />
         </LinearLayout>
 
@@ -96,6 +112,7 @@
 
         <LinearLayout
             android:id="@+id/linearLayoutMyProfileFollowers"
+            android:onClick="onClick"
             android:layout_width="100dp"
             android:layout_height="match_parent"
             android:orientation="vertical">
@@ -106,8 +123,8 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center_horizontal|top"
                 android:gravity="center"
-                android:text="10"
-                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -117,6 +134,7 @@
                 android:layout_gravity="bottom|center_horizontal"
                 android:gravity="center"
                 android:text="Followers"
+                android:textColor="@color/darkgrey"
                 android:textSize="16sp" />
         </LinearLayout>
 
@@ -129,6 +147,7 @@
 
         <LinearLayout
             android:id="@+id/linearLayoutMyProfileFollowing"
+            android:onClick="onClick"
             android:layout_width="100dp"
             android:layout_height="match_parent"
             android:orientation="vertical">
@@ -138,8 +157,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="20dp"
                 android:gravity="center"
-                android:text="30"
-                android:textSize="16sp"
+                android:textColor="@color/black"
+                android:textSize="18sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -148,6 +167,7 @@
                 android:layout_height="20dp"
                 android:gravity="center"
                 android:text="Following"
+                android:textColor="@color/darkgrey"
                 android:textSize="16sp" />
         </LinearLayout>
     </LinearLayout>
@@ -156,32 +176,39 @@
         android:id="@+id/btnEditProfile"
         android:layout_width="120dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="59dp"
+        android:layout_marginStart="74dp"
         android:layout_marginTop="12dp"
-        android:layout_marginEnd="39dp"
         android:layout_marginBottom="12dp"
-        android:backgroundTint="@color/darkgrey"
+        android:background="@drawable/standard_border"
+        android:backgroundTint="@color/verydarkgrey"
         android:text="Edit Profile"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/textViewMyProfilePostsTitle"
-        app:layout_constraintEnd_toStartOf="@+id/btnSettings"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayoutMyProfileFollowerFollowingBar" />
 
     <Button
         android:id="@+id/btnSettings"
-        android:onClick="onClick"
         android:layout_width="120dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
+        android:layout_marginStart="21dp"
         android:layout_marginTop="28dp"
-        android:layout_marginEnd="59dp"
+        android:layout_marginEnd="76dp"
         android:layout_marginBottom="65dp"
-        android:backgroundTint="@color/darkgrey"
+        android:background="@drawable/standard_border"
+        android:backgroundTint="@color/white"
+        android:onClick="onClick"
         android:text="Settings"
+        android:textAllCaps="false"
+        android:textColor="@color/grey"
+        android:textSize="16sp"
         app:layout_constraintBottom_toTopOf="@+id/dividerMyProfilePosts"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/btnEditProfile"
-        app:layout_constraintTop_toBottomOf="@+id/linearLayoutMyProfileFollowerFollowingBar" />
+        app:layout_constraintTop_toBottomOf="@+id/linearLayoutMyProfileFollowerFollowingBar"
+        app:layout_constraintVertical_bias="0.0" />
 
     <TextView
         android:id="@+id/textViewMyProfilePostsTitle"
@@ -192,6 +219,7 @@
         android:layout_marginEnd="342dp"
         android:layout_marginBottom="4dp"
         android:text="Posts"
+        android:textColor="@color/black"
         android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@+id/dividerMyProfilePosts"
@@ -206,7 +234,6 @@
         android:layout_marginStart="1dp"
         android:layout_marginTop="4dp"
         android:layout_marginEnd="1dp"
-        android:layout_marginBottom="16dp"
         android:background="?android:attr/listDivider"
         app:layout_constraintBottom_toTopOf="@+id/textViewPostsDefaultMessage"
         app:layout_constraintEnd_toEndOf="parent"
@@ -220,25 +247,32 @@
         android:layout_marginStart="163dp"
         android:layout_marginTop="60dp"
         android:layout_marginEnd="163dp"
-        android:text="No Posts Yet"
         android:textColor="@color/darkgrey"
         android:textSize="16sp"
         android:textStyle="bold"
+        android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/dividerMyProfilePosts" />
 
-    <ImageView
-        android:id="@+id/imageView6"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="134dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="134dp"
+    <GridView
+        android:id="@+id/gridViewPostsMyProfile"
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="1dp"
+        android:gravity="center"
+        android:horizontalSpacing="8dp"
+        android:numColumns="3"
+        android:stretchMode="columnWidth"
+        android:verticalSpacing="8dp"
+        app:layout_constraintBottom_toTopOf="@+id/navbar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textViewMyProfileTitle"
-        app:srcCompat="@drawable/myprofileimg" />
+        app:layout_constraintTop_toBottomOf="@+id/dividerMyProfilePosts"
+        tools:listitem="@layout/posts_gallery_grid_item" />
 
     <include
         android:id="@+id/navbar"
