@@ -79,7 +79,6 @@
 
         <LinearLayout
             android:id="@+id/linearLayoutMyProfileReviews"
-            android:onClick="onClick"
             android:layout_width="100dp"
             android:layout_height="match_parent"
             android:orientation="vertical">
