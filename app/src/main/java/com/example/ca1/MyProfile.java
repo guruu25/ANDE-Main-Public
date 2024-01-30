@@ -290,6 +290,10 @@ public class MyProfile extends AppCompatActivity implements View.OnClickListener
                     recipeRef.get().addOnCompleteListener(recipeTask -> {
                         if (recipeTask.isSuccessful()) {
                             Map<String, Object> recipe = recipeTask.getResult().getData();
+
+                            // Add the document ID to the recipe data
+                            recipe.put("recipeId", recipeTask.getResult().getId());
+
                             finalRecipeList.add(recipe);
 
                             // Update the adapter with the new data
