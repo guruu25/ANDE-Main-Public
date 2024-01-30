@@ -109,9 +109,9 @@ public class RecipeTimer extends AppCompatActivity implements View.OnClickListen
 
         if (extras != null) {
             // Check if the key exists in the extras
-            if (extras.containsKey("recipeId")) {
+            if (extras.containsKey("recipeDocumentId")) {
                 // Retrieve the value associated with the key
-                recipeId = extras.getString("recipeId");
+                recipeId = extras.getString("recipeDocumentId");
             }
             else {
                 recipeId = null;
@@ -664,7 +664,7 @@ public class RecipeTimer extends AppCompatActivity implements View.OnClickListen
                                 Exception e = task.getException();
                                 if (e != null) {
                                     // Log or display the error
-                                    Log.d("Error", e.getMessage());
+                                    Log.d("RecipeTimer Error", e.getMessage());
                                 }
                             }
                         }
