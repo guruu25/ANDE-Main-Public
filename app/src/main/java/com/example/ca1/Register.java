@@ -1,5 +1,8 @@
 package com.example.ca1;
 
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -7,12 +10,9 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.content.Intent;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.google.firebase.firestore.FirebaseFirestore;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,6 +23,7 @@ public class Register extends AppCompatActivity {
     private EditText confirmPasswordEditText;
     private Button registerButton;
     private TextView loginText;
+    private SharedPreferences sharedPreferences;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +37,9 @@ public class Register extends AppCompatActivity {
         confirmPasswordEditText = findViewById(R.id.confirmPasswordEditText);
         registerButton = findViewById(R.id.registerButton);
         loginText = findViewById(R.id.loginText);
+
+        // Initialize SharedPreferences
+        sharedPreferences = getSharedPreferences("MyPrefs", Context.MODE_PRIVATE);
 
         // Set a click listener for the "Already have an account? Login" text view
         loginText.setOnClickListener(new View.OnClickListener() {
@@ -65,8 +69,11 @@ public class Register extends AppCompatActivity {
                     // Show an error message if passwords don't match
                     Toast.makeText(Register.this, "Passwords do not match", Toast.LENGTH_SHORT).show();
                 } else {
+                    // Save the user's name to SharedPreferences
+                    saveUserNameToPrefs(name);
+
                     // Registration successful, create a new user in the "users" collection
-                    addUserToFirestore(name, email);
+                    addUserToFirestore(name, email, confirmPassword);
 
                     // Navigate to the PreQuiz activity or any other activity as needed
                     Intent intent = new Intent(Register.this, Pre_Quiz.class);
@@ -76,7 +83,14 @@ public class Register extends AppCompatActivity {
         });
     }
 
-    private void addUserToFirestore(String name, String email) {
+    private void saveUserNameToPrefs(String userName) {
+        // Save the user's name to SharedPreferences
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putString("userName", userName);
+        editor.apply();
+    }
+
+    private void addUserToFirestore(String name, String email, String password) {
         // Initialize Firestore
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
@@ -84,6 +98,7 @@ public class Register extends AppCompatActivity {
         Map<String, Object> user = new HashMap<>();
         user.put("name", name);
         user.put("email", email);
+        user.put("password", password);
         user.put("profilePicture", "https://firebasestorage.googleapis.com/v0/b/ande-f7f9d.appspot.com/o/chef3.png?alt=media&token=909b0a68-0d5f-4ef6-b8a6-2fa9e34508e8");
 
         // Add the user document to the collection
