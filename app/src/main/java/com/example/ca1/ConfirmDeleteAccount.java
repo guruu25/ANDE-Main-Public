@@ -2,11 +2,12 @@ package com.example.ca1;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
-public class ConfirmDeleteAccount extends AppCompatActivity implements View.OnClickListener {
+public class ConfirmDeleteAccount extends Activity implements View.OnClickListener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,7 +23,6 @@ public class ConfirmDeleteAccount extends AppCompatActivity implements View.OnCl
         }
 
         else if (v.getId() == R.id.btnConfirmDeleteAccYes) {
-            //TODO: Implement functionality for account deletion
 
             // Display "Account deleted successfully!" message
             Intent i = new Intent(this, AccountDeleted.class);

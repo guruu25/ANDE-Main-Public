@@ -26,6 +26,11 @@ public class Settings extends AppCompatActivity implements View.OnClickListener 
             startActivity(i);
         }
 
+        else if (v.getId() == R.id.btnTakeQuizAgain) {
+            Intent i = new Intent(this, Quiz.class);
+            startActivity(i);
+        }
+
         else if (v.getId() == R.id.btnLogout) {
             Intent i = new Intent(this, ConfirmLogout.class);
             startActivity(i);
