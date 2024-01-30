@@ -76,8 +76,9 @@
             android:layout_height="407dp"
             android:layout_marginLeft="307dp"
             android:layout_marginTop="110dp"
-            android:text="Enter your instruction time here..."
+            android:hint="Enter your instruction time here..."
             android:textColor="@color/white"
+            android:textColorHint="@color/white"
             android:gravity="top"/>
 
         <LinearLayout

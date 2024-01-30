@@ -21,6 +21,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
+import com.example.ca1.Cart.addToCart;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -501,7 +502,7 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
             startActivity(i);
         }
         if (id == R.id.shoppingList_btn) {
-            Intent i = new Intent(this, Homepage.class); // change
+            Intent i = new Intent(this, addToCart.class); // change
             startActivity(i);
         }
         if (id == R.id.profile_btn) {
