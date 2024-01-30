@@ -143,6 +143,7 @@ public class AddInstructions extends  AppCompatActivity {
         recipeDataMap.put("servingPax", Double.parseDouble(rPref.get("ServingSize")));
         recipeDataMap.put("ingredients", ingredients);
         recipeDataMap.put("instructionTime", Double.parseDouble(rPref.get("time")));
+        recipeDataMap.put("category", rPref.get("selectedCategoryId"));
 
         // Add the new item to the recipes collection
         newRecipeRef.set(recipeDataMap)

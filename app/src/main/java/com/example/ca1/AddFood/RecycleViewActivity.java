@@ -14,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.ca1.AddCategory;
 import com.example.ca1.AddInstructions;
 import com.example.ca1.R;
 
@@ -84,7 +85,7 @@ public class RecycleViewActivity extends AppCompatActivity {
                 showMessageFromLocalStorage();
 
                 // Navigate to add_instructions.xml
-                Intent intent = new Intent(RecycleViewActivity.this, AddInstructions.class);
+                Intent intent = new Intent(RecycleViewActivity.this, AddCategory.class);
                 startActivity(intent);
             }
         });
