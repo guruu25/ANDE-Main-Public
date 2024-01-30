@@ -59,7 +59,7 @@ public class editProfile extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 // Handle back button click, e.g., go back to the previous activity
-                Intent intent = new Intent(editProfile.this, profile.class);
+                Intent intent = new Intent(editProfile.this, MyProfile.class);
                 startActivity(intent);
             }
         });
