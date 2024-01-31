@@ -11,10 +11,12 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.GridView;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
+import com.example.ca1.Cart.addToCart;
 import com.example.ca1.Followers.Followers;
 import com.example.ca1.Following.Following;
 import com.google.android.gms.tasks.OnFailureListener;
@@ -59,6 +61,16 @@ public class MyProfile extends AppCompatActivity implements View.OnClickListener
         imageViewProfilePic = findViewById(R.id.imageViewMyProfilePic);
         gridView = findViewById(R.id.gridViewPostsMyProfile);
 
+        ImageButton wishlistPage = findViewById(R.id.wishlist_page);
+        ImageButton homeButton = findViewById(R.id.home_btn);
+        ImageButton postButton = findViewById(R.id.post_btn);
+        ImageButton shoppingBtn = findViewById(R.id.shoppingList_btn);
+
+        wishlistPage.setOnClickListener(this);
+        homeButton.setOnClickListener(this);
+        postButton.setOnClickListener(this);
+        shoppingBtn.setOnClickListener(this);
+
         sharedPreferences = getSharedPreferences(SHARED_PREFS_FILE, Context.MODE_PRIVATE);
         loggedInUserId = sharedPreferences.getString(USER_DOCUMENT_ID_KEY, null);
 
@@ -87,13 +99,28 @@ public class MyProfile extends AppCompatActivity implements View.OnClickListener
             Intent i = new Intent(this, Settings.class);
             startActivity(i);
         }
-
         else if (v.getId() == R.id.linearLayoutMyProfileFollowers) {
             Intent i = new Intent(this, Followers.class);
             startActivity(i);
         }
         else if (v.getId() == R.id.linearLayoutMyProfileFollowing) {
             Intent i = new Intent(this, Following.class);
+            startActivity(i);
+        }
+        else if (v.getId() == R.id.home_btn) {
+            Intent i = new Intent(this, Homepage.class);
+            startActivity(i);
+        }
+        else if (v.getId() == R.id.wishlist_page) {
+            Intent i = new Intent(this, Favourites.class);
+            startActivity(i);
+        }
+        else if (v.getId() == R.id.post_btn) {
+            Intent i = new Intent(this, AddMyRecipe.class);
+            startActivity(i);
+        }
+        else if (v.getId() == R.id.shoppingList_btn) {
+            Intent i = new Intent(this, addToCart.class); // change
             startActivity(i);
         }
     }
