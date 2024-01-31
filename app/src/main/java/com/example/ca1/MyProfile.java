@@ -87,10 +87,6 @@ public class MyProfile extends AppCompatActivity implements View.OnClickListener
             Intent i = new Intent(this, Settings.class);
             startActivity(i);
         }
-        else if (v.getId() == R.id.linearLayoutMyProfileReviews) {
-            Intent i = new Intent(this, Review.class);
-            startActivity(i);
-        }
 
         else if (v.getId() == R.id.linearLayoutMyProfileFollowers) {
             Intent i = new Intent(this, Followers.class);
@@ -290,6 +286,10 @@ public class MyProfile extends AppCompatActivity implements View.OnClickListener
                     recipeRef.get().addOnCompleteListener(recipeTask -> {
                         if (recipeTask.isSuccessful()) {
                             Map<String, Object> recipe = recipeTask.getResult().getData();
+
+                            // Add the document ID to the recipe data
+                            recipe.put("recipeId", recipeTask.getResult().getId());
+
                             finalRecipeList.add(recipe);
 
                             // Update the adapter with the new data

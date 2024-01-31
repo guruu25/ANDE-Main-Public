@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.media.browse.MediaBrowser;
 import android.net.Uri;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,19 +54,21 @@ public class PostsGalleryAdapter extends BaseAdapter {
             imageView.setLayoutParams(new GridView.LayoutParams(200, 200)); // Set your desired size
             imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
 
+            final int finalPosition = position;
+
             // Set click listener for the ImageView
             imageView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     // Handle item click here
-                    Map<String, Object> recipe = recipeList.get(position);
+                    Map<String, Object> recipe = recipeList.get(finalPosition);
 
                     // Extract the recipe ID
                     String recipeId = (String) recipe.get("recipeId");
 
                     // Redirect to the recipe activity with the specific recipe ID
                     Intent intent = new Intent(context, RecipeCover.class);
-                    intent.putExtra("recipeId", recipeId);
+                    intent.putExtra("recipeDocumentId", recipeId);
                     context.startActivity(intent);
                 }
             });

@@ -58,16 +58,28 @@
 
         <EditText
             android:id="@+id/userInstructionsEditText"
-            android:layout_width="match_parent"
-            android:layout_height="400dp"
-            android:hint="Enter your instructions here..."
+            android:layout_width="307dp"
+            android:layout_height="407dp"
+            android:layout_below="@id/header"
+            android:layout_marginTop="3dp"
+            android:background="@android:color/transparent"
             android:gravity="top"
+            android:hint="Enter your instructions here..."
             android:inputType="textMultiLine"
             android:minLines="5"
             android:textColor="@color/white"
-           android:textColorHint="@color/white"
-            android:layout_below="@id/header"
-            android:background="@android:color/transparent"/>
+            android:textColorHint="@color/white" />
+
+        <EditText
+            android:id="@+id/userTimeEditText"
+            android:layout_width="105dp"
+            android:layout_height="407dp"
+            android:layout_marginLeft="307dp"
+            android:layout_marginTop="110dp"
+            android:hint="Enter your instruction time here..."
+            android:textColor="@color/white"
+            android:textColorHint="@color/white"
+            android:gravity="top"/>
 
         <LinearLayout
             android:id="@+id/plusLinearLayout"
@@ -104,6 +116,8 @@
             android:layout_marginLeft="325dp"
             android:text="Post"
             android:layout_below="@id/plusLinearLayout"/>
+
+
     </RelativeLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

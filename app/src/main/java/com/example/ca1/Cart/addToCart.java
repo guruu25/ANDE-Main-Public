@@ -6,10 +6,12 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.ca1.Homepage;
 import com.example.ca1.R;
 
 import java.util.List;
@@ -27,6 +29,7 @@ public class addToCart extends AppCompatActivity {
         editTextCartItem = findViewById(R.id.editTextCartItem);
         Button addCartItemButton = findViewById(R.id.addCartItemButton);
         Button viewCartButton = findViewById(R.id.viewCartButton);
+        ImageButton backButton = findViewById(R.id.backButtonFood);
 
         db = new CartDatabaseHandler(this);
 
@@ -54,7 +57,17 @@ public class addToCart extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Start CartRecycleViewActivity to view the cart
+                Intent intent = new Intent(addToCart.this, Homepage.class);
+                startActivity(intent);
+            }
+        });
     }
+
 
     @Override
     protected void onResume() {

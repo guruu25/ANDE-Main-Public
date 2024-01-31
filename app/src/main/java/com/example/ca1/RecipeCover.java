@@ -145,7 +145,8 @@ public class RecipeCover extends AppCompatActivity implements View.OnClickListen
                         if (document.getId().equals(excludeRecipeId)) continue;
 
                         String imageUrl = document.getString("foodImg");
-                        String recipeDocumentId = document.getId(); // Get the document ID to pass to the click listener
+                        String recipeDocumentId = document.getId();// Get the document ID to pass to the click listener
+                        Log.d("idhorrible", "fetchRecipesByCategory: " + recipeDocumentId);
 
                         if (imageUrl != null && !imageUrl.isEmpty()) {
                             // Add the image to the moreLikeThisLayout and set the click listener
@@ -179,6 +180,7 @@ public class RecipeCover extends AppCompatActivity implements View.OnClickListen
 
                 // Pass the recipe's document ID as an extra to the intent
                 intent.putExtra("recipeDocumentId", recipeDocumentId);
+
 
                 // Start the RecipeCover activity with the intent
                 startActivity(intent);
@@ -377,6 +379,7 @@ public class RecipeCover extends AppCompatActivity implements View.OnClickListen
             String documentId = getIntent().getStringExtra("recipeDocumentId");
             Intent intent = new Intent(RecipeCover.this, Recipe.class);
             intent.putExtra("recipeDocumentId", documentId);
+            Log.d("idsucks", "documnetId" + documentId);
             startActivity(intent);
         }
         if (v.getId() == R.id.textViewSeeAll) {
