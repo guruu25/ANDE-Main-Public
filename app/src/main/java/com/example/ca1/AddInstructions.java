@@ -140,6 +140,9 @@ public class AddInstructions extends  AppCompatActivity {
         recipeDataMap.put("instructionTime", Double.parseDouble(rPref.get("time")));
         recipeDataMap.put("foodImg", rPref.get("imageUrl"));
 
+        // Hardcoded rating value (4.2) as a double
+        recipeDataMap.put("rating", 4.2);
+
         // Create a reference to the selected category
         if (!rPref.get("selectedCategoryId").isEmpty()) {
             DocumentReference categoryRef = db.collection("categories").document(rPref.get("selectedCategoryId"));
