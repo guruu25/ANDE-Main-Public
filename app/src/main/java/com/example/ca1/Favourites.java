@@ -1,14 +1,18 @@
 package com.example.ca1;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.ImageButton;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.ca1.Cart.addToCart;
 import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -17,7 +21,7 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Favourites extends AppCompatActivity {
+public class Favourites extends AppCompatActivity implements View.OnClickListener{
 
     private RecyclerView recyclerView;
     private FavouriteAdapter adapter;
@@ -40,6 +44,18 @@ public class Favourites extends AppCompatActivity {
         favouriteList = new ArrayList<>();
         adapter = new FavouriteAdapter(favouriteList);
         recyclerView.setAdapter(adapter);
+
+        ImageButton wishlistPage = findViewById(R.id.wishlist_page);
+        ImageButton homeButton = findViewById(R.id.home_btn);
+        ImageButton postButton = findViewById(R.id.post_btn);
+        ImageButton shoppingBtn = findViewById(R.id.shoppingList_btn);
+        ImageButton profileBtn = findViewById(R.id.profile_btn);
+
+        wishlistPage.setOnClickListener(this);
+        homeButton.setOnClickListener(this);
+        postButton.setOnClickListener(this);
+        shoppingBtn.setOnClickListener(this);
+        profileBtn.setOnClickListener(this);
 
         db = FirebaseFirestore.getInstance();
         loadFavourites();
@@ -139,4 +155,30 @@ public class Favourites extends AppCompatActivity {
     }
 
 
+    @Override
+    public void onClick(View v) {
+        int id = v.getId();
+
+        if (id == R.id.wishlist_page) {
+            Intent i = new Intent(this, Favourites.class);
+            startActivity(i);
+        }
+        if (id == R.id.home_btn) {
+            Intent i = new Intent(this, Homepage.class);
+            startActivity(i);
+        }
+        if (id == R.id.post_btn) {
+            Intent i = new Intent(this, AddMyRecipe.class);
+            startActivity(i);
+        }
+        if (id == R.id.shoppingList_btn) {
+            Intent i = new Intent(this, addToCart.class); // change
+            startActivity(i);
+        }
+        if (id == R.id.profile_btn) {
+            Intent i = new Intent(this, MyProfile.class); // change
+            startActivity(i);
+        }
+
+    }
 }
