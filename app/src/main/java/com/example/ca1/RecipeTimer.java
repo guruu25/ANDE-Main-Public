@@ -729,6 +729,14 @@ public class RecipeTimer extends AppCompatActivity implements View.OnClickListen
 
     private void loadNextInstructionAndAutoStartTimer() {
 
+        if (currentInstructionIndex == 0) {
+            // Enable imgBtnSkipBack to be clickable
+            imgBtnSkipBack.setEnabled(true);
+            int darkPurple = ContextCompat.getColor(this, R.color.darkpurple);
+            // Set the background tint
+            imgBtnSkipBack.setBackgroundTintList(ColorStateList.valueOf(darkPurple));
+        }
+
         // Move to the next instruction
         currentInstructionIndex++;
 
@@ -755,9 +763,19 @@ public class RecipeTimer extends AppCompatActivity implements View.OnClickListen
         // Start the timer
         remainingTimeMillis = duration * 1000;
         updateUIText(remainingTimeMillis);
+
         startTimer((remainingTimeMillis > 0) ? remainingTimeMillis : duration * 1000);
         timerStarted = true;
         timerIsRunning = true;
+
         imgBtnPlay.setImageResource(R.drawable.ic_pause);
+
+        Context context = RecipeTimer.this;
+        int darkPurple = ContextCompat.getColor(context, R.color.darkpurple);
+        imgBtnPlay.setBackgroundTintList(ColorStateList.valueOf(darkPurple));
+
+        imgBtnPlay.setEnabled(true);
+
+
     }
 }
