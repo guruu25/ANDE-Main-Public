@@ -47,7 +47,7 @@ public class editProfile extends AppCompatActivity {
 
         preferences = getSharedPreferences(SHARED_PREFS_FILE, Context.MODE_PRIVATE);
         currentUserId = preferences.getString(USER_DOCUMENT_ID_KEY, null);
-        
+
         ImageView backButton = findViewById(R.id.backArrow);
         Button updateProfileButton = findViewById(R.id.profle_update_btn);
         TextView logoutButton = findViewById(R.id.logout_btn);
@@ -81,16 +81,20 @@ public class editProfile extends AppCompatActivity {
         logoutButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                // Clear all shared preferences
+                SharedPreferences.Editor editor = preferences.edit();
+                editor.clear();
+                editor.apply();
+
                 // Handle logout button click, e.g., navigate to the login screen
                 Intent intent = new Intent(editProfile.this, SplashScreen.class);
                 startActivity(intent);
-                // You might want to clear any user session data or perform logout actions
-                // depending on your authentication system.
+
             }
         });
     }
 
-    // Method to perform input validation
+        // Method to perform input validation
     private boolean isValidInput() {
         // Validate new email and username (you can add more validations for other fields)
         String newEmail = newEmailEditText.getText().toString().trim();
