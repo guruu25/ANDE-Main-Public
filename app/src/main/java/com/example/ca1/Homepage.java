@@ -168,6 +168,7 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
         // Start the RecipeCover activity
         startActivity(intent);
     }
+
     private void checkRecipeInWishlist(String userId, String recipeId) {
         if (userId == null || recipeId == null) return;
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -308,38 +309,29 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
 
     private void fetchAndDisplayChefProfiles(String currentUserId) {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
-
-        // Reference to the "users" collection
         CollectionReference usersCollectionRef = db.collection("users");
 
-        // Fetch all users
         usersCollectionRef.get().addOnCompleteListener(task -> {
             if (task.isSuccessful()) {
                 QuerySnapshot querySnapshot = task.getResult();
                 if (querySnapshot != null && !querySnapshot.isEmpty()) {
-                    // Create a list to store chef profile URLs
                     List<String> chefProfileUrls = new ArrayList<>();
+                    List<String> chefDocumentIds = new ArrayList<>();
 
-                    // Iterate through the users
                     for (DocumentSnapshot userDocument : querySnapshot.getDocuments()) {
                         String userId = userDocument.getId();
 
-                        // Exclude the currently logged-in user
                         if (!userId.equals(currentUserId)) {
-                            // Get the profile picture URL of this user (you'll need to adapt this based on your Firestore schema)
                             String profilePictureUrl = userDocument.getString("profilePicture");
 
-                            // Add the profile picture URL to the list
                             if (profilePictureUrl != null && !profilePictureUrl.isEmpty()) {
                                 chefProfileUrls.add(profilePictureUrl);
+                                chefDocumentIds.add(userId);
                             }
-                        } else {
-
                         }
                     }
 
-                    // Call a method to display the chef profile pictures in your layout
-                    updateUIWithChefProfiles(chefProfileUrls);
+                    updateUIWithChefProfiles(chefProfileUrls, chefDocumentIds);
                 }
             } else {
                 Log.e("FetchChefProfiles", "Error fetching chef profiles", task.getException());
@@ -347,47 +339,43 @@ public class Homepage extends AppCompatActivity implements View.OnClickListener 
         });
     }
 
-    private void updateUIWithChefProfiles(List<String> chefProfileUrls) {
-        // Access the LinearLayout in your layout file where you want to display chef profiles
+    private void updateUIWithChefProfiles(List<String> chefProfileUrls, List<String> chefDocumentIds) {
         LinearLayout chefListLayout = findViewById(R.id.chefListLayout);
-
-        // Calculate the width and height in pixels from dp
         int widthInPixels = (int) (63 * getResources().getDisplayMetrics().density);
         int heightInPixels = (int) (63 * getResources().getDisplayMetrics().density);
 
-        // Iterate through the list of chef profile URLs and create ImageButtons for each chef
+        chefListLayout.removeAllViews(); // Clear existing views to avoid duplicates
+
         for (int i = 0; i < chefProfileUrls.size(); i++) {
-            // Create a new ImageButton with the specified layout parameters
             ImageButton chefImageButton = new ImageButton(this);
-            chefImageButton.setId(View.generateViewId()); // Generate a unique ID for each ImageButton
-            chefImageButton.setLayoutParams(new LinearLayout.LayoutParams(
-                    widthInPixels, // Set the width in pixels
-                    heightInPixels // Set the height in pixels
-            ));
-
-            // Set a content description for accessibility
+            chefImageButton.setId(View.generateViewId());
+            chefImageButton.setLayoutParams(new LinearLayout.LayoutParams(widthInPixels, heightInPixels));
             chefImageButton.setContentDescription("Chef " + (i + 1));
-
-            // Load the chef profile picture using Glide and set it as the background
             String profileUrl = chefProfileUrls.get(i);
+            String chefId = chefDocumentIds.get(i);
+
             if (profileUrl != null && !profileUrl.isEmpty()) {
                 Glide.with(this)
                         .load(profileUrl)
                         .into(new CustomTarget<Drawable>() {
                             @Override
                             public void onResourceReady(@NonNull Drawable resource, @Nullable Transition<? super Drawable> transition) {
-                                // Set the profile picture as the background
                                 chefImageButton.setBackground(resource);
                             }
 
                             @Override
                             public void onLoadCleared(@Nullable Drawable placeholder) {
-                                // Handle when the image load is cleared
                             }
                         });
             }
 
-            // Add the ImageButton to the chefListLayout
+            chefImageButton.setOnClickListener(v -> {
+                // Redirect to the chef profile page and pass the chef's document ID
+                Intent intent = new Intent(Homepage.this, profile.class); // Replace ChefProfile with the actual class name of the profile activity
+                intent.putExtra("chefDocumentId", chefId);
+                startActivity(intent);
+            });
+
             chefListLayout.addView(chefImageButton);
         }
     }
