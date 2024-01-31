@@ -107,11 +107,10 @@ public class AddInstructions extends  AppCompatActivity {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
         // Retrieve data from MyListPreferences
-
-        SharedPreferences preferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
-        Map<String, String> pref = (HashMap<String, String>)preferences.getAll();
+        SharedPreferences myListPreferences = getSharedPreferences("MyListPreferences", Context.MODE_PRIVATE);
+        Map<String, String> pref = (HashMap<String, String>) myListPreferences.getAll();
         ArrayList<String> ingredients = new ArrayList<>();
-        for (Map.Entry<String, String>  mymap: pref.entrySet()) {
+        for (Map.Entry<String, String> mymap : pref.entrySet()) {
             String key = mymap.getKey();
             String value = mymap.getValue();
             ingredients.add(mymap.getValue());
@@ -119,16 +118,12 @@ public class AddInstructions extends  AppCompatActivity {
         }
 
         SharedPreferences sharedPreferences = getSharedPreferences("MyRecipePreferences", Context.MODE_PRIVATE);
-        Map<String, String> rPref = (HashMap<String, String>)sharedPreferences.getAll();
-        for (Map.Entry<String, String>  rMap: rPref.entrySet()) {
+        Map<String, String> rPref = (HashMap<String, String>) sharedPreferences.getAll();
+        for (Map.Entry<String, String> rMap : rPref.entrySet()) {
             String key = rMap.getKey();
             String value = rMap.getValue();
-            Log.d("recipeEntry", key+ ": " + value);
+            Log.d("recipeEntry", key + ": " + value);
         }
-
-
-
-
 
         // Create a new recipe in the "recipes" collection
         DocumentReference newRecipeRef = db.collection("recipes").document();
@@ -143,7 +138,13 @@ public class AddInstructions extends  AppCompatActivity {
         recipeDataMap.put("servingPax", Double.parseDouble(rPref.get("ServingSize")));
         recipeDataMap.put("ingredients", ingredients);
         recipeDataMap.put("instructionTime", Double.parseDouble(rPref.get("time")));
-        recipeDataMap.put("category", rPref.get("selectedCategoryId"));
+        recipeDataMap.put("foodImg", rPref.get("imageUrl"));
+
+        // Create a reference to the selected category
+        if (!rPref.get("selectedCategoryId").isEmpty()) {
+            DocumentReference categoryRef = db.collection("categories").document(rPref.get("selectedCategoryId"));
+            recipeDataMap.put("category", categoryRef);
+        }
 
         // Add the new item to the recipes collection
         newRecipeRef.set(recipeDataMap)

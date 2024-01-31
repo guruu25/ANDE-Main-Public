@@ -21,6 +21,7 @@ public class AddMyRecipe extends AppCompatActivity {
 
     private static final int PICK_IMAGE_REQUEST = 1;
     private static final String PREFERENCES_NAME = "MyRecipePreferences";
+    private Uri selectedImage; // Store the selected image URI as a class-level variable
 
     private ImageView imageView;
     private EditText editTextFoodName;
@@ -29,7 +30,6 @@ public class AddMyRecipe extends AppCompatActivity {
     private EditText editServingSize;
     private EditText editCalories;
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -37,7 +37,6 @@ public class AddMyRecipe extends AppCompatActivity {
 
         imageView = findViewById(R.id.imageView);
         editTextFoodName = findViewById(R.id.editTextFoodName);
-        editTextDescription = findViewById(R.id.editTextDescription);
         editTextDescription = findViewById(R.id.editTextDescription);
         editCalories = findViewById(R.id.editCalories);
         editPrepTime = findViewById(R.id.editPrepTime);
@@ -64,14 +63,14 @@ public class AddMyRecipe extends AppCompatActivity {
                 String Calories = editCalories.getText().toString();
                 String PrepTime = editPrepTime.getText().toString();
                 String ServingSize = editServingSize.getText().toString();
-                // Handle the image URI accordingly
 
-                // Save data to SharedPreferences
-                saveToLocalStorage(foodName, description, Calories, PrepTime, ServingSize);
+                // Retrieve the image URL from the selected image URI
+                String imageUrl = getImageUrlFromUri();
 
+                // Save data to SharedPreferences including imageUrl
+                saveToLocalStorage(foodName, description, Calories, PrepTime, ServingSize, imageUrl);
 
-
-//                 Start AddIngredients activity
+                // Start AddIngredients activity
                 Intent intent = new Intent(AddMyRecipe.this, AddIngredients.class);
                 startActivity(intent);
             }
@@ -92,24 +91,23 @@ public class AddMyRecipe extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK && data != null) {
-            Uri selectedImage = data.getData();
-            // Save the image URL to SharedPreferences
-            String imageUrl = selectedImage.toString();
-
-
+            selectedImage = data.getData();
             // Set the image URI to the ImageView
-            ImageView imageView = findViewById(R.id.imageView);
-
-            // Convert the string URL to Uri and set it to the ImageView
-            imageView.setImageURI(Uri.parse(imageUrl));
+            imageView.setImageURI(selectedImage);
+            Log.d("imageURL", "onActivityResult: " + selectedImage.toString());
         }
     }
 
+    // Method to retrieve the image URL from the selected image URI
+    private String getImageUrlFromUri() {
+        if (selectedImage != null) {
+            return selectedImage.toString();
+        } else {
+            return "https://d2dcafd8b62eqh.cloudfront.net/thrive-microsite/multioutlet-home-default-banner.png?&d=600x337.5"; // Handle the case where selectedImage is null
+        }
+    }
 
-
-
-
-    private void saveToLocalStorage(String foodName, String description, String Calories, String PrepTime, String ServingSize) {
+    private void saveToLocalStorage(String foodName, String description, String Calories, String PrepTime, String ServingSize, String imageUrl) {
         try {
             // Save data to SharedPreferences
             SharedPreferences preferences = getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -119,7 +117,7 @@ public class AddMyRecipe extends AppCompatActivity {
             editor.putString("Calories", Calories);
             editor.putString("PrepTime", PrepTime);
             editor.putString("ServingSize", ServingSize);
-
+            editor.putString("imageUrl", imageUrl);  // Save the imageUrl
 
             // Use apply() for asynchronous save
             editor.apply();
@@ -130,11 +128,10 @@ public class AddMyRecipe extends AppCompatActivity {
             Log.d("SaveToLocalStorage", "Calories: " + Calories);
             Log.d("SaveToLocalStorage", "PrepTime: " + PrepTime);
             Log.d("SaveToLocalStorage", "ServingSize: " + ServingSize);
+            Log.d("SaveToLocalStorage", "imageUrl: " + imageUrl);
 
         } catch (Exception e) {
             Log.e("SaveToLocalStorage", "Error saving to SharedPreferences", e);
         }
     }
-
-
 }
