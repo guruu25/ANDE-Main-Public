@@ -34,6 +34,13 @@ public class CartDatabaseHandler extends SQLiteOpenHelper {
         onCreate(db);
     }
 
+    // Add this method to clear all items from the cart
+    public void clearAllFood() {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete(TABLE_CONTACTS, null, null);
+        db.close();
+    }
+
     void addFoodToBuy(Contact contact) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();

@@ -53,7 +53,9 @@ public class profile extends AppCompatActivity {
         firestore = FirebaseFirestore.getInstance();
 
         preferences = getSharedPreferences(SHARED_PREFS_FILE, Context.MODE_PRIVATE);
-        String userDocumentId = getUserDocumentId();
+
+        // Get the chefDocumentId from the intent
+        String chefDocumentId = getIntent().getStringExtra("chefDocumentId");
 
         tvPosts = findViewById(R.id.tvPosts);
         textPosts = findViewById(R.id.textPosts);
@@ -75,13 +77,15 @@ public class profile extends AppCompatActivity {
             }
         });
 
-        if (userDocumentId != null) {
-            fetchAndDisplayUserData(userDocumentId);
+        // Use chefDocumentId instead of getUserDocumentId()
+        if (chefDocumentId != null) {
+            fetchAndDisplayUserData(chefDocumentId);
         } else {
-            Log.e("profile", "No user document ID found in SharedPreferences.");
-            // Handle the case where there is no user ID found
+            Log.e("profile", "No chef document ID found in Intent.");
+            // Handle the case where there is no chef ID found
         }
     }
+
 
     // Method to retrieve the user document ID from SharedPreferences
     private String getUserDocumentId() {

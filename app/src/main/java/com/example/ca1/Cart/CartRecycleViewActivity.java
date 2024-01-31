@@ -40,9 +40,9 @@ public class CartRecycleViewActivity extends AppCompatActivity {
 
 
         // Add dummy data
-        mItems.add(new CartRecyclerItem(1, "BlueBerry"));
-        mItems.add(new CartRecyclerItem(2, "Flour"));
-        mItems.add(new CartRecyclerItem(3, "Eggs"));
+//        mItems.add(new CartRecyclerItem(1, "BlueBerry"));
+//        mItems.add(new CartRecyclerItem(2, "Flour"));
+//        mItems.add(new CartRecyclerItem(3, "Eggs"));
 
         setUIRef();
     }
@@ -74,6 +74,15 @@ public class CartRecycleViewActivity extends AppCompatActivity {
         btnConfirm = findViewById(R.id.btnConfirm);
         backButtonFood = findViewById(R.id.backButtonFood);
 
+        Button btnClear = findViewById(R.id.btnClear);
+        btnClear.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Handle the click event for btnClear
+                clearCartItems();
+            }
+        });
+
         // Set OnClickListener for Confirm Button
         btnConfirm.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -83,6 +92,8 @@ public class CartRecycleViewActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+
 
         // Set OnClickListener for Back Button
         backButtonFood.setOnClickListener(new View.OnClickListener() {
@@ -95,7 +106,7 @@ public class CartRecycleViewActivity extends AppCompatActivity {
         });
     }
 
-    private void  bindCartFoodData() {
+    private void bindCartFoodData() {
         // Fetch food items from the database
         List<Contact> contacts = db.getAllFood();
 
@@ -103,8 +114,15 @@ public class CartRecycleViewActivity extends AppCompatActivity {
         mItems.clear();
 
         // Convert food items to RecyclerItems and add to the list
-//        mItems.addAll(contacts);
+        for (Contact contact : contacts) {
+            mItems.add(new CartRecyclerItem(contact.getID(), contact.getName()));
+        }
     }
 
-
+    private void clearCartItems() {
+        // Implement the logic to clear cart items from the database and update the UI
+        db.clearAllFood();
+        bindCartFoodData(); // Refresh the displayed list
+        Toast.makeText(CartRecycleViewActivity.this, "Cart cleared", Toast.LENGTH_SHORT).show();
+    }
 }
