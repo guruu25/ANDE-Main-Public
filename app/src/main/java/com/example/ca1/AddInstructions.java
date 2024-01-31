@@ -132,7 +132,7 @@ public class AddInstructions extends  AppCompatActivity {
         Map<String, Object> recipeDataMap = new HashMap<>();
         recipeDataMap.put("description", rPref.get("description"));
         recipeDataMap.put("title", rPref.get("foodName"));
-        recipeDataMap.put("Instructions", rPref.get("instructions"));
+        recipeDataMap.put("instructions", rPref.get("instructions"));
         recipeDataMap.put("calories", Double.parseDouble(rPref.get("Calories")));
         recipeDataMap.put("prepTime", Double.parseDouble(rPref.get("PrepTime")));
         recipeDataMap.put("servingPax", Double.parseDouble(rPref.get("ServingSize")));
